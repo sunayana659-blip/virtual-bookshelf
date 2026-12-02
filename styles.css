@@ -781,8 +781,8 @@ body.is-removing .spine__remove { display: flex; }
 }
 @keyframes unroll { from { clip-path: inset(0 0 88% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes rollup { from { clip-path: inset(0 0 0 0); opacity: 1; } to { clip-path: inset(0 0 88% 0); opacity: 0; } }
-@keyframes unroll-x { from { clip-path: inset(0 44% 0 44%); } to { clip-path: inset(0 0 0 0); } }
-@keyframes rollup-x { from { clip-path: inset(0 0 0 0); opacity: 1; } to { clip-path: inset(0 44% 0 44%); opacity: 0; } }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes sheet-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(40px); } }
 
 .parchment__body {
   position: absolute;
@@ -1068,7 +1068,7 @@ body.is-removing .spine__remove { display: flex; }
   :root { --spine-scale: 0.75; }
 }
 
-/* ---------- Mobile (≤768px): own backgrounds, horizontal scroll, book resting on it ---------- */
+/* ---------- Mobile (≤768px): own backgrounds, parchment card, book resting on it ---------- */
 @media (max-width: 768px) {
   /* portrait pictures made for phones (day for Sunayana, night for Swapnil) */
   .backdrop__layer[data-theme="chandelier"] {
@@ -1099,8 +1099,8 @@ body.is-removing .spine__remove { display: flex; }
   .search { background: rgba(18, 11, 6, 0.55); }
   body[data-library="swapnil"] .search { background: rgba(8, 12, 24, 0.55); }
 
-  /* reader (laid out like book-tilt-ref): a big tilted book up top, resting on the top edge
-     of a horizontal scroll that holds the details; the room stays visible behind */
+  /* reader (laid out like book-tilt-ref): a big tilted book up top, resting on the details
+     card below it; the room stays visible behind */
   .reader {
     background: linear-gradient(to bottom, rgba(10, 6, 3, 0.18) 0%, rgba(10, 6, 3, 0.38) 45%, rgba(10, 6, 3, 0.6) 100%);
     backdrop-filter: blur(2.5px);
@@ -1114,13 +1114,14 @@ body.is-removing .spine__remove { display: flex; }
     justify-content: flex-start;
     align-items: center;
     gap: 0;
-    padding: calc(34px + env(safe-area-inset-top)) 8px calc(30px + env(safe-area-inset-bottom));   /* room for the lift */
+    justify-content: center;          /* book + card sit together in one screen */
+    padding: calc(26px + env(safe-area-inset-top)) 8px calc(14px + env(safe-area-inset-bottom));
   }
   .reader__slot {
-    --bh: min(36vh, 300px);
+    --bh: min(32dvh, 290px);
     position: relative;
     z-index: 2;
-    margin-bottom: -34px;          /* rests on the scroll's top edge */
+    margin-bottom: -26px;          /* rests on the card's top edge */
     filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.4));
     transform-origin: 50% 90%;
     transition: transform 380ms cubic-bezier(.2, .8, .2, 1), filter 380ms;
@@ -1145,51 +1146,91 @@ body.is-removing .spine__remove { display: flex; }
   }
   .reader__slot { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
-  /* horizontal scroll, drawn in nine pieces: the four spiral ends keep their shape, the roll
-     shafts and the paper between them stretch to fit the form (rolls shown at ~40% size) */
+  /* the details card: a flat parchment sheet (refs/mobile-scroll.png) drawn in nine pieces, so
+     its curled corners keep their shape at any size. Laid out like the reference site's card:
+     everything visible at once, no unrolling, no scrolling. */
   .parchment {
-    --pw: min(460px, 97vw);
-    --rx: calc(var(--pw) * 128 / 960);   /* roll width */
-    --ry: calc(var(--pw) * 100 / 960);   /* spiral end height */
+    --pw: min(460px, 96vw);
+    width: var(--pw);
     aspect-ratio: auto;
-    min-height: calc(var(--pw) * 538 / 960);
+    min-height: 0;
+    clip-path: none;
+    opacity: 0;
     background: none;
     border-style: solid;
     border-color: transparent;
-    border-width: var(--ry) var(--rx);
-    border-image: url("refs/mobile-scroll.png") 100 127 100 128 fill / var(--ry) var(--rx) stretch;
-    font-size: max(14px, calc(var(--pw) / 440 * 16px));
+    border-width: calc(var(--pw) * 0.145) calc(var(--pw) * 0.08) calc(var(--pw) * 0.096);
+    border-image: url("refs/mobile-scroll.png") 90 50 60 fill /
+                  calc(var(--pw) * 0.145) calc(var(--pw) * 0.08) calc(var(--pw) * 0.096) stretch;
+    font-size: 14px;
   }
-  /* it unrolls sideways from the middle, like a real horizontal scroll */
-  .reader.is-open .parchment { animation-name: unroll-x; }
-  .reader.is-closing .parchment { animation-name: rollup-x; }
+  /* it slides up into place like a card, rather than unrolling */
+  .reader.is-open .parchment { animation: sheet-in 460ms cubic-bezier(.2, .8, .2, 1) 240ms forwards; }
+  .reader.is-closing .parchment { animation: sheet-out 240ms ease-in forwards; }
+
   .parchment__body {
     position: relative;
     inset: auto;
-    padding: 0.5em 4% 0.7em;          /* the rolls themselves are the side margins */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);   /* genre names run longer than authors */
+    column-gap: 1em;
+    row-gap: 0.6em;
+    padding: 0 0.3em 0.2em;
     overflow: visible;
   }
-  /* round close button in the corner of the details, as in the reference */
+  .parchment__body > * { grid-column: 1 / -1; }
+  .parchment__body > .pfield--author { grid-column: 1; }
+  .parchment__body > .pfield--genre  { grid-column: 2; }
+  .parchment__eyebrow { text-align: left; font-size: 10px; padding-right: 48px; }
+  .pfield__label { font-size: 9.5px; margin-bottom: 0.25em; }
+  .pfield--title input { font-size: 26px !important; font-style: normal; padding-right: 44px; }
+  /* thin rules between sections, like the reference card */
+  .pfield--author, .pfield--genre, .pfield--rating, .pfield--thought {
+    padding-top: 0.6em;
+    border-top: 1px solid rgba(59, 41, 20, 0.16);
+  }
+  .pfield input:not([type="radio"]):not([type="file"]) { border-bottom-color: rgba(59, 41, 20, 0.18); }
+  .star, .star__fill svg { width: 1.6em; height: 1.6em; }
+  .rating__value { font-size: 12px; }
+  .status { gap: 0.3em; }
+  .status span { font-size: 10.5px; padding: 0.4em 0.7em; }
+  .cover-pick .pfield__label { display: none; }
+  .cover-pick__row { flex-wrap: nowrap; }
+  .pbtn { font-size: 11px; padding: 0.55em 1em; }
+  .plink { font-size: 11px; }
+  .parchment__actions { padding-top: 0.1em; }
+  .parchment__actions .pbtn--wax { padding: 0.65em 1.5em; font-size: 12px; }
+
+  /* round close button in the corner of the card, as in the reference */
   .parchment__close {
     display: grid;
     place-items: center;
     position: absolute;
-    top: 0.35em;
-    right: 2%;
+    top: 0.1em;
+    right: 0.1em;
     z-index: 1;
     width: 40px;
     height: 40px;
     padding: 0;
-    border: 1px solid rgba(59, 41, 20, 0.28);
+    border: 1px solid rgba(59, 41, 20, 0.22);
     border-radius: 50%;
-    background: rgba(255, 246, 224, 0.55);
+    background: rgba(255, 246, 224, 0.6);
     color: var(--parchment-ink);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition: background 200ms, transform 150ms;
   }
-  .parchment__close:active { transform: scale(0.94); background: rgba(255, 246, 224, 0.85); }
-  .parchment__eyebrow { padding-right: 44px; }
+  .parchment__close:active { transform: scale(0.94); background: rgba(255, 246, 224, 0.9); }
+  .pfield--author input, .pfield--genre input { letter-spacing: -0.01em; text-overflow: ellipsis; }   /* a long name ends in … until tapped */
+}
+
+/* short phones (iPhone SE and similar): a slightly smaller book and tighter card, still one screen */
+@media (max-width: 768px) and (max-height: 700px) {
+  .reader .reader__slot { --bh: min(25dvh, 200px); }   /* beats the general phone size below */
+  .reader__stage { padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .parchment__body { row-gap: 0.42em; }
+  .pfield--author, .pfield--genre, .pfield--rating, .pfield--thought { padding-top: 0.42em; }
+  .pfield--title input { font-size: 23px !important; }
 }
 
 /* ---------- Phones ---------- */
@@ -1242,13 +1283,11 @@ body.is-removing .spine__remove { display: flex; }
   .shelf__plank { height: calc(26px + env(safe-area-inset-bottom)); }
   .remove-hint { margin: 10px 16px 0; font-size: 13px; }
 
-  .reader__slot { --bh: min(34vh, 280px); }
+  .reader__slot { --bh: min(30dvh, 260px); }
   /* 16px stops iOS Safari zooming in when a field is tapped */
   .parchment .pfield input:not([type="radio"]):not([type="file"]),
   .parchment select { font-size: 16px; }
   .parchment .pfield--title input { font-size: 21px !important; }
-  .cover-pick__row { flex-wrap: wrap; }
-  .cover-pick select { flex: 1 1 100%; min-width: 0; }
   .tooltip { display: none; }
 }
 

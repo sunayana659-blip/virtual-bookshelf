@@ -624,7 +624,7 @@
 
     const sel = $("#coverSelect");
     const files = state.coverFiles ? [...state.coverFiles].sort() : [];
-    sel.innerHTML = `<option value="">or choose from covers/…</option>` +
+    sel.innerHTML = `<option value="">or choose a cover</option>` +
       files.map((f) => `<option value="${escapeHtml(COVERS_DIR + encodeURIComponent(f))}">${escapeHtml(f.replace(/\.(jpe?g|png|webp)$/i, ""))}</option>`).join("");
     sel.hidden = !files.length;
 

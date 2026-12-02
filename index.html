@@ -102,18 +102,18 @@
             <input name="title" required maxlength="140">
           </label>
 
-          <label class="pfield">
+          <label class="pfield pfield--author">
             <span class="pfield__label">Author</span>
             <input name="author" required maxlength="100">
           </label>
 
-          <label class="pfield">
+          <label class="pfield pfield--genre">
             <span class="pfield__label">Genre</span>
             <input name="genre" list="genreList" required maxlength="40" placeholder="Pick or write a genre">
             <datalist id="genreList"></datalist>
           </label>
 
-          <div class="pfield">
+          <div class="pfield pfield--rating">
             <span class="pfield__label" id="ratingLabel">Rating</span>
             <div class="rating">
               <div class="stars" id="stars" role="slider" tabindex="0"
@@ -123,7 +123,7 @@
             </div>
           </div>
 
-          <label class="pfield">
+          <label class="pfield pfield--thought">
             <span class="pfield__label">Thoughts</span>
             <input name="thought" maxlength="120" placeholder="One line to remember it by…">
           </label>
@@ -145,7 +145,7 @@
                 Upload image
               </label>
               <select id="coverSelect" aria-label="Choose a cover from the covers folder">
-                <option value="">or choose from covers/…</option>
+                <option value="">or choose a cover</option>
               </select>
             </div>
           </div>
