@@ -254,7 +254,8 @@
     const lib = library();
     $("#heading").textContent = lib.heading;
     $("#volumeCount").textContent = `${currentBooks.length} volumes`;
-    document.title = `${lib.name} · The Enchanted Library`;
+    const SITE = "Sunayana's Library";
+    document.title = lib.id === "sunayana" ? SITE : `${lib.name} · ${SITE}`;
 
     const genreCounts = new Map();
     const statusCounts = { tbr: 0, want: 0, reading: 0, read: 0 };
