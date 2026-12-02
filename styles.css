@@ -781,6 +781,8 @@ body.is-removing .spine__remove { display: flex; }
 }
 @keyframes unroll { from { clip-path: inset(0 0 88% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes rollup { from { clip-path: inset(0 0 0 0); opacity: 1; } to { clip-path: inset(0 0 88% 0); opacity: 0; } }
+@keyframes unroll-x { from { clip-path: inset(0 44% 0 44%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes rollup-x { from { clip-path: inset(0 0 0 0); opacity: 1; } to { clip-path: inset(0 44% 0 44%); opacity: 0; } }
 
 .parchment__body {
   position: absolute;
@@ -1066,28 +1068,29 @@ body.is-removing .spine__remove { display: flex; }
   :root { --spine-scale: 0.75; }
 }
 
-/* ---------- Mobile (≤768px): own backgrounds, upright scroll, book resting on it ---------- */
+/* ---------- Mobile (≤768px): own backgrounds, horizontal scroll, book resting on it ---------- */
 @media (max-width: 768px) {
   /* portrait pictures made for phones (day for Sunayana, night for Swapnil) */
   .backdrop__layer[data-theme="chandelier"] {
     background-image: url("refs/mobile-bg-day.png") !important;
     background-position: center 38%;
-    filter: blur(1.5px) saturate(1.02) brightness(0.8);
+    filter: saturate(1.1) contrast(1.03);   /* sharp and vivid, like the reference */
   }
   .backdrop__layer[data-theme="staircase"] {
     background-image: url("refs/mobile-bg-night.png") !important;
     background-position: center 38%;
-    filter: blur(1.5px) saturate(1.05) brightness(0.9);
+    filter: saturate(1.12) contrast(1.04) brightness(1.05);
   }
   /* the desktop light hotspots are placed on the desktop pictures; dust and petals stay */
   .ambient__scene { display: none; }
-  /* darker at the top (heading, search, pills) and bottom (shelf) so text stays crisp over the bright window */
+  /* only a light shade behind the heading/search/pills and the shelf; the middle stays clear */
   .backdrop__veil {
-    background: linear-gradient(to bottom, rgba(12, 7, 3, 0.72) 0%, rgba(12, 7, 3, 0.5) 34%, rgba(12, 7, 3, 0.18) 58%, rgba(12, 7, 3, 0.55) 100%);
+    background: linear-gradient(to bottom, rgba(12, 7, 3, 0.45) 0%, rgba(12, 7, 3, 0.2) 32%, rgba(12, 7, 3, 0) 52%, rgba(12, 7, 3, 0) 70%, rgba(12, 7, 3, 0.35) 100%);
   }
   body[data-library="swapnil"] .backdrop__veil {
-    background: linear-gradient(to bottom, rgba(6, 9, 20, 0.7) 0%, rgba(6, 9, 20, 0.45) 34%, rgba(6, 9, 20, 0.15) 58%, rgba(6, 9, 20, 0.55) 100%);
+    background: linear-gradient(to bottom, rgba(6, 9, 20, 0.35) 0%, rgba(6, 9, 20, 0.12) 32%, rgba(6, 9, 20, 0) 52%, rgba(6, 9, 20, 0) 70%, rgba(6, 9, 20, 0.3) 100%);
   }
+  .hero__title { text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 0, 0, 0.45); }
   .hero__count, .eyebrow { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.7); }
   .chip { background: rgba(18, 11, 6, 0.55); }
   body[data-library="swapnil"] .chip { background: rgba(8, 12, 24, 0.55); }
@@ -1096,8 +1099,8 @@ body.is-removing .spine__remove { display: flex; }
   .search { background: rgba(18, 11, 6, 0.55); }
   body[data-library="swapnil"] .search { background: rgba(8, 12, 24, 0.55); }
 
-  /* reader (laid out like book-tilt-ref): a big tilted book up top, resting on the top roll
-     of an upright scroll that holds the details; the room stays visible behind */
+  /* reader (laid out like book-tilt-ref): a big tilted book up top, resting on the top edge
+     of a horizontal scroll that holds the details; the room stays visible behind */
   .reader {
     background: linear-gradient(to bottom, rgba(10, 6, 3, 0.18) 0%, rgba(10, 6, 3, 0.38) 45%, rgba(10, 6, 3, 0.6) 100%);
     backdrop-filter: blur(2.5px);
@@ -1117,7 +1120,7 @@ body.is-removing .spine__remove { display: flex; }
     --bh: min(36vh, 300px);
     position: relative;
     z-index: 2;
-    margin-bottom: -34px;          /* rests on the scroll's top roll */
+    margin-bottom: -34px;          /* rests on the scroll's top edge */
     filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.4));
     transform-origin: 50% 90%;
     transition: transform 380ms cubic-bezier(.2, .8, .2, 1), filter 380ms;
@@ -1142,24 +1145,28 @@ body.is-removing .spine__remove { display: flex; }
   }
   .reader__slot { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
-  /* upright scroll: the rolls keep their shape, only the plain paper between them grows */
+  /* horizontal scroll, drawn in nine pieces: the four spiral ends keep their shape, the roll
+     shafts and the paper between them stretch to fit the form (rolls shown at ~40% size) */
   .parchment {
-    --pw: min(460px, 96vw);
-    --roll-top: calc(var(--pw) * 132 / 538);
-    --roll-bottom: calc(var(--pw) * 127 / 538);
+    --pw: min(460px, 97vw);
+    --rx: calc(var(--pw) * 128 / 960);   /* roll width */
+    --ry: calc(var(--pw) * 100 / 960);   /* spiral end height */
     aspect-ratio: auto;
-    min-height: calc(var(--pw) * 655 / 538);
+    min-height: calc(var(--pw) * 538 / 960);
     background: none;
     border-style: solid;
     border-color: transparent;
-    border-width: var(--roll-top) 0 var(--roll-bottom);
-    border-image: url("refs/mobile-scroll.png") 132 0 127 0 fill / var(--roll-top) 0 var(--roll-bottom) stretch;
+    border-width: var(--ry) var(--rx);
+    border-image: url("refs/mobile-scroll.png") 100 127 100 128 fill / var(--ry) var(--rx) stretch;
     font-size: max(14px, calc(var(--pw) / 440 * 16px));
   }
+  /* it unrolls sideways from the middle, like a real horizontal scroll */
+  .reader.is-open .parchment { animation-name: unroll-x; }
+  .reader.is-closing .parchment { animation-name: rollup-x; }
   .parchment__body {
     position: relative;
     inset: auto;
-    padding: 0.4em 11% 0.6em 16%;   /* clear of the torn paper edges */
+    padding: 0.5em 4% 0.7em;          /* the rolls themselves are the side margins */
     overflow: visible;
   }
   /* round close button in the corner of the details, as in the reference */
@@ -1167,8 +1174,8 @@ body.is-removing .spine__remove { display: flex; }
     display: grid;
     place-items: center;
     position: absolute;
-    top: 0.2em;
-    right: 10%;
+    top: 0.35em;
+    right: 2%;
     z-index: 1;
     width: 40px;
     height: 40px;
