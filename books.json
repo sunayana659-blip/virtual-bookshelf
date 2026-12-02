@@ -1,0 +1,2536 @@
+{
+  "libraries": [
+    {
+      "id": "sunayana",
+      "name": "Sunayana's Library",
+      "heading": "Welcome to Sunayana's Library",
+      "background": "refs/sunayana-bg.png",
+      "theme": "chandelier",
+      "books": [
+        {
+          "title": "A Court of Mist and Fury",
+          "author": "Sarah J. Maas",
+          "genre": "Fantasy",
+          "seriesIndex": 2,
+          "id": "a-court-of-mist-and-fury-sarah-j-maas",
+          "cover": "covers/a-court-of-mist-and-fury-sarah-j-maas.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "A Court of Thorns and Roses",
+          "author": "Sarah J. Maas",
+          "genre": "Fantasy",
+          "seriesIndex": 1,
+          "id": "a-court-of-thorns-and-roses-sarah-j-maas",
+          "cover": "covers/a-court-of-thorns-and-roses-sarah-j-maas.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "A Court of Wings and Ruin",
+          "author": "Sarah J. Maas",
+          "genre": "Fantasy",
+          "seriesIndex": 3,
+          "id": "a-court-of-wings-and-ruin-sarah-j-maas",
+          "cover": "covers/a-court-of-wings-and-ruin-sarah-j-maas.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "A Good Girl's Guide to Murder",
+          "author": "Holly Jackson",
+          "genre": "Mystery & Thriller",
+          "id": "a-good-girl-s-guide-to-murder-holly-jackson",
+          "cover": "covers/a-good-girl-s-guide-to-murder-holly-jackson.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "A Long Petal of the Sea",
+          "author": "Isabel Allende",
+          "genre": "Contemporary Fiction",
+          "id": "a-long-petal-of-the-sea-isabel-allende",
+          "cover": "covers/a-long-petal-of-the-sea-isabel-allende.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "A Series of Unfortunate Events",
+          "author": "Lemony Snicket",
+          "genre": "Children's",
+          "id": "a-series-of-unfortunate-events-lemony-snicket",
+          "cover": "covers/a-series-of-unfortunate-events-lemony-snicket.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Animal Farm",
+          "author": "George Orwell",
+          "genre": "Classics",
+          "id": "animal-farm-george-orwell",
+          "cover": "covers/animal-farm-george-orwell.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Anxious People",
+          "author": "Fredrik Backman",
+          "genre": "Contemporary Fiction",
+          "id": "anxious-people-fredrik-backman",
+          "cover": "covers/anxious-people-fredrik-backman.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Asura",
+          "author": "Anand Neelakantan",
+          "genre": "Mythology & Epics",
+          "id": "asura-anand-neelakantan",
+          "cover": "covers/asura-anand-neelakantan.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Atomic Habits",
+          "author": "James Clear",
+          "genre": "Nonfiction",
+          "id": "atomic-habits-james-clear",
+          "cover": "covers/atomic-habits-james-clear.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Babel",
+          "author": "R.F. Kuang",
+          "genre": "Fantasy",
+          "id": "babel-r-f-kuang",
+          "cover": "covers/babel-r-f-kuang.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Beach Read",
+          "author": "Emily Henry",
+          "genre": "Romance",
+          "id": "beach-read-emily-henry",
+          "cover": "covers/beach-read-emily-henry.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Beautiful World, Where Are You",
+          "author": "Sally Rooney",
+          "genre": "Contemporary Fiction",
+          "id": "beautiful-world-where-are-you-sally-rooney",
+          "cover": "covers/beautiful-world-where-are-you-sally-rooney.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Before the Coffee Gets Cold",
+          "author": "Toshikazu Kawaguchi",
+          "genre": "East Asian Fiction",
+          "seriesIndex": 1,
+          "id": "before-the-coffee-gets-cold-toshikazu-kawaguchi",
+          "cover": "covers/before-the-coffee-gets-cold-toshikazu-kawaguchi.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Before We Say Goodbye",
+          "author": "Toshikazu Kawaguchi",
+          "genre": "East Asian Fiction",
+          "seriesIndex": 4,
+          "id": "before-we-say-goodbye-toshikazu-kawaguchi",
+          "cover": "covers/before-we-say-goodbye-toshikazu-kawaguchi.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Before Your Memory Fades",
+          "author": "Toshikazu Kawaguchi",
+          "genre": "East Asian Fiction",
+          "seriesIndex": 3,
+          "id": "before-your-memory-fades-toshikazu-kawaguchi",
+          "cover": "covers/before-your-memory-fades-toshikazu-kawaguchi.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Better Than the Movies",
+          "author": "Lynn Painter",
+          "genre": "Romance",
+          "id": "better-than-the-movies-lynn-painter",
+          "cover": "covers/better-than-the-movies-lynn-painter.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Bhagavad Gita",
+          "author": "Swami B.G. Narasingha",
+          "genre": "Spirituality & Philosophy",
+          "id": "bhagavad-gita-swami-b-g-narasingha",
+          "cover": "covers/bhagavad-gita-swami-b-g-narasingha.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Bhagawat",
+          "author": "Amar Chitra Katha",
+          "genre": "Mythology & Epics",
+          "id": "bhagawat-amar-chitra-katha",
+          "cover": "covers/bhagawat-amar-chitra-katha.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Book Lovers",
+          "author": "Emily Henry",
+          "genre": "Romance",
+          "id": "book-lovers-emily-henry",
+          "cover": "covers/book-lovers-emily-henry.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Careering",
+          "author": "Daisy Buchanan",
+          "genre": "Contemporary Fiction",
+          "id": "careering-daisy-buchanan",
+          "cover": "covers/careering-daisy-buchanan.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Careless People",
+          "author": "Sarah Wynn-Williams",
+          "genre": "Nonfiction",
+          "id": "careless-people-sarah-wynn-williams",
+          "cover": "covers/careless-people-sarah-wynn-williams.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Chandogya Upanishad",
+          "author": "Swami Lokeswarananda",
+          "genre": "Spirituality & Philosophy",
+          "id": "chandogya-upanishad-swami-lokeswarananda",
+          "cover": "covers/chandogya-upanishad-swami-lokeswarananda.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Check & Mate",
+          "author": "Ali Hazelwood",
+          "genre": "Romance",
+          "id": "check-mate-ali-hazelwood",
+          "cover": "covers/check-mate-ali-hazelwood.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Chronicles of Hanuman",
+          "author": "Shubha Vilas",
+          "genre": "Mythology & Epics",
+          "id": "chronicles-of-hanuman-shubha-vilas",
+          "cover": "covers/chronicles-of-hanuman-shubha-vilas.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Circe",
+          "author": "Madeline Miller",
+          "genre": "Mythology & Epics",
+          "id": "circe-madeline-miller",
+          "cover": "covers/circe-madeline-miller.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Cleopatra and Frankenstein",
+          "author": "Coco Mellors",
+          "genre": "Contemporary Fiction",
+          "id": "cleopatra-and-frankenstein-coco-mellors",
+          "cover": "covers/cleopatra-and-frankenstein-coco-mellors.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Convenience Store Woman",
+          "author": "Sayaka Murata",
+          "genre": "East Asian Fiction",
+          "id": "convenience-store-woman-sayaka-murata",
+          "cover": "covers/convenience-store-woman-sayaka-murata.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Conversations on Love",
+          "author": "Natasha Lunn",
+          "genre": "Nonfiction",
+          "id": "conversations-on-love-natasha-lunn",
+          "cover": "covers/conversations-on-love-natasha-lunn.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Conversations with Friends",
+          "author": "Sally Rooney",
+          "genre": "Contemporary Fiction",
+          "id": "conversations-with-friends-sally-rooney",
+          "cover": "covers/conversations-with-friends-sally-rooney.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Costume & Fashion",
+          "author": "Bronwyn Cosgrave",
+          "genre": "Nonfiction",
+          "id": "costume-fashion-bronwyn-cosgrave",
+          "cover": "covers/costume-fashion-bronwyn-cosgrave.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Daisy Jones & The Six",
+          "author": "Taylor Jenkins Reid",
+          "genre": "Contemporary Fiction",
+          "id": "daisy-jones-the-six-taylor-jenkins-reid",
+          "cover": "covers/daisy-jones-the-six-taylor-jenkins-reid.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Dallergut Dream Department Store",
+          "author": "Lee Mi-ye",
+          "genre": "Fantasy",
+          "id": "dallergut-dream-department-store-lee-mi-ye",
+          "cover": "covers/dallergut-dream-department-store-lee-mi-ye.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Daydream",
+          "author": "Hannah Grace",
+          "genre": "Romance",
+          "seriesIndex": 3,
+          "id": "daydream-hannah-grace",
+          "cover": "covers/daydream-hannah-grace.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Days at the Morisaki Bookshop",
+          "author": "Satoshi Yagisawa",
+          "genre": "East Asian Fiction",
+          "seriesIndex": 1,
+          "id": "days-at-the-morisaki-bookshop-satoshi-yagisawa",
+          "cover": "covers/days-at-the-morisaki-bookshop-satoshi-yagisawa.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Dead-End Memories",
+          "author": "Banana Yoshimoto",
+          "genre": "East Asian Fiction",
+          "id": "dead-end-memories-banana-yoshimoto",
+          "cover": "covers/dead-end-memories-banana-yoshimoto.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Evenings and Weekends",
+          "author": "Oisín McKenna",
+          "genre": "Contemporary Fiction",
+          "id": "evenings-and-weekends-ois-n-mckenna",
+          "cover": "covers/evenings-and-weekends-ois-n-mckenna.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Everything I Know About Love",
+          "author": "Dolly Alderton",
+          "genre": "Nonfiction",
+          "id": "everything-i-know-about-love-dolly-alderton",
+          "cover": "covers/everything-i-know-about-love-dolly-alderton.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Four Seasons in Japan",
+          "author": "Nick Bradley",
+          "genre": "East Asian Fiction",
+          "id": "four-seasons-in-japan-nick-bradley",
+          "cover": "covers/four-seasons-in-japan-nick-bradley.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Fourth Wing",
+          "author": "Rebecca Yarros",
+          "genre": "Fantasy",
+          "seriesIndex": 1,
+          "id": "fourth-wing-rebecca-yarros",
+          "cover": "covers/fourth-wing-rebecca-yarros.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Funny Story",
+          "author": "Emily Henry",
+          "genre": "Romance",
+          "id": "funny-story-emily-henry",
+          "cover": "covers/funny-story-emily-henry.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Gayatri Mantra",
+          "author": "Om Swami",
+          "genre": "Spirituality & Philosophy",
+          "id": "gayatri-mantra-om-swami",
+          "cover": "covers/gayatri-mantra-om-swami.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Ghosts",
+          "author": "Dolly Alderton",
+          "genre": "Contemporary Fiction",
+          "id": "ghosts-dolly-alderton",
+          "cover": "covers/ghosts-dolly-alderton.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Good Material",
+          "author": "Dolly Alderton",
+          "genre": "Contemporary Fiction",
+          "id": "good-material-dolly-alderton",
+          "cover": "covers/good-material-dolly-alderton.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Happy Place",
+          "author": "Emily Henry",
+          "genre": "Romance",
+          "id": "happy-place-emily-henry",
+          "cover": "covers/happy-place-emily-henry.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Harry Potter and the Chamber of Secrets",
+          "author": "J.K. Rowling",
+          "genre": "Fantasy",
+          "seriesIndex": 2,
+          "id": "harry-potter-and-the-chamber-of-secrets-j-k-rowling",
+          "cover": "covers/harry-potter-and-the-chamber-of-secrets-j-k-rowling.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Harry Potter and the Deathly Hallows",
+          "author": "J.K. Rowling",
+          "genre": "Fantasy",
+          "seriesIndex": 7,
+          "id": "harry-potter-and-the-deathly-hallows-j-k-rowling",
+          "cover": "covers/harry-potter-and-the-deathly-hallows-j-k-rowling.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Harry Potter and the Goblet of Fire",
+          "author": "J.K. Rowling",
+          "genre": "Fantasy",
+          "seriesIndex": 4,
+          "id": "harry-potter-and-the-goblet-of-fire-j-k-rowling",
+          "cover": "covers/harry-potter-and-the-goblet-of-fire-j-k-rowling.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Harry Potter and the Half-Blood Prince",
+          "author": "J.K. Rowling",
+          "genre": "Fantasy",
+          "seriesIndex": 6,
+          "id": "harry-potter-and-the-half-blood-prince-j-k-rowling",
+          "cover": "covers/harry-potter-and-the-half-blood-prince-j-k-rowling.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Harry Potter and the Order of the Phoenix",
+          "author": "J.K. Rowling",
+          "genre": "Fantasy",
+          "seriesIndex": 5,
+          "id": "harry-potter-and-the-order-of-the-phoenix-j-k-rowling",
+          "cover": "covers/harry-potter-and-the-order-of-the-phoenix-j-k-rowling.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Harry Potter and the Philosopher's Stone",
+          "author": "J.K. Rowling",
+          "genre": "Fantasy",
+          "seriesIndex": 1,
+          "id": "harry-potter-and-the-philosopher-s-stone-j-k-rowling",
+          "cover": "covers/harry-potter-and-the-philosopher-s-stone-j-k-rowling.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Harry Potter and the Prisoner of Azkaban",
+          "author": "J.K. Rowling",
+          "genre": "Fantasy",
+          "seriesIndex": 3,
+          "id": "harry-potter-and-the-prisoner-of-azkaban-j-k-rowling",
+          "cover": "covers/harry-potter-and-the-prisoner-of-azkaban-j-k-rowling.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Haruki Murakami Manga Stories",
+          "author": "Haruki Murakami",
+          "genre": "East Asian Fiction",
+          "id": "haruki-murakami-manga-stories-haruki-murakami",
+          "cover": "covers/haruki-murakami-manga-stories-haruki-murakami.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Heart Lamp",
+          "author": "Banu Mushtaq",
+          "genre": "Contemporary Fiction",
+          "id": "heart-lamp-banu-mushtaq",
+          "cover": "covers/heart-lamp-banu-mushtaq.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "I Hope This Finds You Well",
+          "author": "Natalie Sue",
+          "genre": "Contemporary Fiction",
+          "id": "i-hope-this-finds-you-well-natalie-sue",
+          "cover": "covers/i-hope-this-finds-you-well-natalie-sue.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Icebreaker",
+          "author": "Hannah Grace",
+          "genre": "Romance",
+          "seriesIndex": 1,
+          "id": "icebreaker-hannah-grace",
+          "cover": "covers/icebreaker-hannah-grace.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "If I Never Met You",
+          "author": "Mhairi McFarlane",
+          "genre": "Romance",
+          "id": "if-i-never-met-you-mhairi-mcfarlane",
+          "cover": "covers/if-i-never-met-you-mhairi-mcfarlane.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Intermezzo",
+          "author": "Sally Rooney",
+          "genre": "Contemporary Fiction",
+          "id": "intermezzo-sally-rooney",
+          "cover": "covers/intermezzo-sally-rooney.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Iron Flame",
+          "author": "Rebecca Yarros",
+          "genre": "Fantasy",
+          "seriesIndex": 2,
+          "id": "iron-flame-rebecca-yarros",
+          "cover": "covers/iron-flame-rebecca-yarros.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Jivan-Mukti-Viveka",
+          "author": "Swami Vidyaranya",
+          "genre": "Spirituality & Philosophy",
+          "id": "jivan-mukti-viveka-swami-vidyaranya",
+          "cover": "covers/jivan-mukti-viveka-swami-vidyaranya.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Just for the Summer",
+          "author": "Abby Jimenez",
+          "genre": "Romance",
+          "id": "just-for-the-summer-abby-jimenez",
+          "cover": "covers/just-for-the-summer-abby-jimenez.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Katabasis",
+          "author": "R.F. Kuang",
+          "genre": "Fantasy",
+          "id": "katabasis-r-f-kuang",
+          "cover": "covers/katabasis-r-f-kuang.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Kim Jiyoung, Born 1982",
+          "author": "Cho Nam-joo",
+          "genre": "East Asian Fiction",
+          "id": "kim-jiyoung-born-1982-cho-nam-joo",
+          "cover": "covers/kim-jiyoung-born-1982-cho-nam-joo.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Kitchen",
+          "author": "Banana Yoshimoto",
+          "genre": "East Asian Fiction",
+          "id": "kitchen-banana-yoshimoto",
+          "cover": "covers/kitchen-banana-yoshimoto.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Laughing Through Life",
+          "author": "Ruskin Bond",
+          "genre": "Nonfiction",
+          "id": "laughing-through-life-ruskin-bond",
+          "cover": "covers/laughing-through-life-ruskin-bond.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Light on Life",
+          "author": "Hart deFouw",
+          "genre": "Spirituality & Philosophy",
+          "id": "light-on-life-hart-defouw",
+          "cover": "covers/light-on-life-hart-defouw.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Love on the Brain",
+          "author": "Ali Hazelwood",
+          "genre": "Romance",
+          "id": "love-on-the-brain-ali-hazelwood",
+          "cover": "covers/love-on-the-brain-ali-hazelwood.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Love, Theoretically",
+          "author": "Ali Hazelwood",
+          "genre": "Romance",
+          "id": "love-theoretically-ali-hazelwood",
+          "cover": "covers/love-theoretically-ali-hazelwood.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Mahagatha",
+          "author": "Satyarth Nayak",
+          "genre": "Mythology & Epics",
+          "id": "mahagatha-satyarth-nayak",
+          "cover": "covers/mahagatha-satyarth-nayak.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Mahabharata",
+          "author": "Amar Chitra Katha",
+          "genre": "Mythology & Epics",
+          "id": "mahabharata-amar-chitra-katha",
+          "cover": "covers/mahabharata-amar-chitra-katha.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Magnolia Parks",
+          "author": "Jessa Hastings",
+          "genre": "Romance",
+          "id": "magnolia-parks-jessa-hastings",
+          "cover": "covers/magnolia-parks-jessa-hastings.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Malibu Rising",
+          "author": "Taylor Jenkins Reid",
+          "genre": "Contemporary Fiction",
+          "id": "malibu-rising-taylor-jenkins-reid",
+          "cover": "covers/malibu-rising-taylor-jenkins-reid.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Metamorphosis",
+          "author": "Franz Kafka",
+          "genre": "Classics",
+          "id": "metamorphosis-franz-kafka",
+          "cover": "covers/metamorphosis-franz-kafka.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Mile High",
+          "author": "Liz Tomforde",
+          "genre": "Romance",
+          "id": "mile-high-liz-tomforde",
+          "cover": "covers/mile-high-liz-tomforde.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Miss Kim Knows",
+          "author": "Cho Nam-joo",
+          "genre": "East Asian Fiction",
+          "id": "miss-kim-knows-cho-nam-joo",
+          "cover": "covers/miss-kim-knows-cho-nam-joo.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "More Days at the Morisaki Bookshop",
+          "author": "Satoshi Yagisawa",
+          "genre": "East Asian Fiction",
+          "seriesIndex": 2,
+          "id": "more-days-at-the-morisaki-bookshop-satoshi-yagisawa",
+          "cover": "covers/more-days-at-the-morisaki-bookshop-satoshi-yagisawa.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Nick & Charlie",
+          "author": "Alice Oseman",
+          "genre": "Romance",
+          "id": "nick-charlie-alice-oseman",
+          "cover": "covers/nick-charlie-alice-oseman.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Normal People",
+          "author": "Sally Rooney",
+          "genre": "Contemporary Fiction",
+          "id": "normal-people-sally-rooney",
+          "cover": "covers/normal-people-sally-rooney.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Not Another Love Song",
+          "author": "Julie Soto",
+          "genre": "Romance",
+          "id": "not-another-love-song-julie-soto",
+          "cover": "covers/not-another-love-song-julie-soto.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Olive",
+          "author": "Emma Gannon",
+          "genre": "Contemporary Fiction",
+          "id": "olive-emma-gannon",
+          "cover": "covers/olive-emma-gannon.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Only Time Will Tell",
+          "author": "Jeffrey Archer",
+          "genre": "Contemporary Fiction",
+          "id": "only-time-will-tell-jeffrey-archer",
+          "cover": "covers/only-time-will-tell-jeffrey-archer.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Orbital",
+          "author": "Samantha Harvey",
+          "genre": "Contemporary Fiction",
+          "id": "orbital-samantha-harvey",
+          "cover": "covers/orbital-samantha-harvey.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Pet Stories",
+          "author": "Enid Blyton",
+          "genre": "Children's",
+          "id": "pet-stories-enid-blyton",
+          "cover": "covers/pet-stories-enid-blyton.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Pineapple Street",
+          "author": "Jenny Jackson",
+          "genre": "Contemporary Fiction",
+          "id": "pineapple-street-jenny-jackson",
+          "cover": "covers/pineapple-street-jenny-jackson.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Powerless",
+          "author": "Lauren Roberts",
+          "genre": "Fantasy",
+          "id": "powerless-lauren-roberts",
+          "cover": "covers/powerless-lauren-roberts.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Practice Makes Perfect",
+          "author": "Sarah Adams",
+          "genre": "Romance",
+          "id": "practice-makes-perfect-sarah-adams",
+          "cover": "covers/practice-makes-perfect-sarah-adams.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Ramayana",
+          "author": "Amar Chitra Katha",
+          "genre": "Mythology & Epics",
+          "id": "ramayana-amar-chitra-katha",
+          "cover": "covers/ramayana-amar-chitra-katha.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Red, White & Royal Blue",
+          "author": "Casey McQuiston",
+          "genre": "Romance",
+          "id": "red-white-royal-blue-casey-mcquiston",
+          "cover": "covers/red-white-royal-blue-casey-mcquiston.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "River Stories",
+          "author": "Amar Chitra Katha",
+          "genre": "Mythology & Epics",
+          "id": "river-stories-amar-chitra-katha",
+          "cover": "covers/river-stories-amar-chitra-katha.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Saptarshis",
+          "author": "Amar Chitra Katha",
+          "genre": "Mythology & Epics",
+          "id": "saptarshis-amar-chitra-katha",
+          "cover": "covers/saptarshis-amar-chitra-katha.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Secrets to Fashion Drawing",
+          "author": "Celia Joicey",
+          "genre": "Nonfiction",
+          "id": "secrets-to-fashion-drawing-celia-joicey",
+          "cover": "covers/secrets-to-fashion-drawing-celia-joicey.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Shakti",
+          "author": "Amar Chitra Katha",
+          "genre": "Mythology & Epics",
+          "id": "shakti-amar-chitra-katha",
+          "cover": "covers/shakti-amar-chitra-katha.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Shiva Purana",
+          "author": "Amar Chitra Katha",
+          "genre": "Mythology & Epics",
+          "id": "shiva-purana-amar-chitra-katha",
+          "cover": "covers/shiva-purana-amar-chitra-katha.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Shopaholic Takes Manhattan",
+          "author": "Sophie Kinsella",
+          "genre": "Romance",
+          "seriesIndex": 2,
+          "id": "shopaholic-takes-manhattan-sophie-kinsella",
+          "cover": "covers/shopaholic-takes-manhattan-sophie-kinsella.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Shopaholic Ties the Knot",
+          "author": "Sophie Kinsella",
+          "genre": "Romance",
+          "seriesIndex": 3,
+          "id": "shopaholic-ties-the-knot-sophie-kinsella",
+          "cover": "covers/shopaholic-ties-the-knot-sophie-kinsella.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Something Wilder",
+          "author": "Christina Lauren",
+          "genre": "Romance",
+          "id": "something-wilder-christina-lauren",
+          "cover": "covers/something-wilder-christina-lauren.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Stories of Creation",
+          "author": "Amar Chitra Katha",
+          "genre": "Mythology & Epics",
+          "id": "stories-of-creation-amar-chitra-katha",
+          "cover": "covers/stories-of-creation-amar-chitra-katha.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Stories of Shiva",
+          "author": "Amar Chitra Katha",
+          "genre": "Mythology & Epics",
+          "id": "stories-of-shiva-amar-chitra-katha",
+          "cover": "covers/stories-of-shiva-amar-chitra-katha.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Story of Hanuman",
+          "author": "Amar Chitra Katha",
+          "genre": "Mythology & Epics",
+          "id": "story-of-hanuman-amar-chitra-katha",
+          "cover": "covers/story-of-hanuman-amar-chitra-katha.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Svetasvatara Upanishad",
+          "author": "Swami Lokeswarananda",
+          "genre": "Spirituality & Philosophy",
+          "id": "svetasvatara-upanishad-swami-lokeswarananda",
+          "cover": "covers/svetasvatara-upanishad-swami-lokeswarananda.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Taiwan Travelogue",
+          "author": "Yáng Shuāng-zǐ",
+          "genre": "East Asian Fiction",
+          "id": "taiwan-travelogue-y-ng-shu-ng-z",
+          "cover": "covers/taiwan-travelogue-y-ng-shu-ng-z.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Tales from the Cafe",
+          "author": "Toshikazu Kawaguchi",
+          "genre": "East Asian Fiction",
+          "seriesIndex": 2,
+          "id": "tales-from-the-cafe-toshikazu-kawaguchi",
+          "cover": "covers/tales-from-the-cafe-toshikazu-kawaguchi.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Tattvabodha",
+          "author": "Adi Shankaracharya",
+          "genre": "Spirituality & Philosophy",
+          "id": "tattvabodha-adi-shankaracharya",
+          "cover": "covers/tattvabodha-adi-shankaracharya.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Authenticity Project",
+          "author": "Clare Pooley",
+          "genre": "Contemporary Fiction",
+          "id": "the-authenticity-project-clare-pooley",
+          "cover": "covers/the-authenticity-project-clare-pooley.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Fine Print",
+          "author": "Lauren Asher",
+          "genre": "Romance",
+          "id": "the-fine-print-lauren-asher",
+          "cover": "covers/the-fine-print-lauren-asher.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Forest of Enchantments",
+          "author": "Chitra Banerjee Divakaruni",
+          "genre": "Mythology & Epics",
+          "id": "the-forest-of-enchantments-chitra-banerjee-divakaruni",
+          "cover": "covers/the-forest-of-enchantments-chitra-banerjee-divakaruni.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Friend",
+          "author": "Sigrid Nunez",
+          "genre": "Contemporary Fiction",
+          "id": "the-friend-sigrid-nunez",
+          "cover": "covers/the-friend-sigrid-nunez.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Gentleman from Peru",
+          "author": "André Aciman",
+          "genre": "Contemporary Fiction",
+          "id": "the-gentleman-from-peru-andr-aciman",
+          "cover": "covers/the-gentleman-from-peru-andr-aciman.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Greatness of Saturn",
+          "author": "Robert E. Svoboda",
+          "genre": "Spirituality & Philosophy",
+          "id": "the-greatness-of-saturn-robert-e-svoboda",
+          "cover": "covers/the-greatness-of-saturn-robert-e-svoboda.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Hating Game",
+          "author": "Sally Thorne",
+          "genre": "Romance",
+          "id": "the-hating-game-sally-thorne",
+          "cover": "covers/the-hating-game-sally-thorne.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Healing Season of Pottery",
+          "author": "Yeon Somin",
+          "genre": "East Asian Fiction",
+          "id": "the-healing-season-of-pottery-yeon-somin",
+          "cover": "covers/the-healing-season-of-pottery-yeon-somin.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Hidden Power of Gayatri Mantra",
+          "author": "Om Swami",
+          "genre": "Spirituality & Philosophy",
+          "id": "the-hidden-power-of-gayatri-mantra-om-swami",
+          "cover": "covers/the-hidden-power-of-gayatri-mantra-om-swami.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Housemaid",
+          "author": "Freida McFadden",
+          "genre": "Mystery & Thriller",
+          "id": "the-housemaid-freida-mcfadden",
+          "cover": "covers/the-housemaid-freida-mcfadden.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Idiot",
+          "author": "Elif Batuman",
+          "genre": "Contemporary Fiction",
+          "id": "the-idiot-elif-batuman",
+          "cover": "covers/the-idiot-elif-batuman.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Kamogawa Food Detectives",
+          "author": "Hisashi Kashiwai",
+          "genre": "East Asian Fiction",
+          "id": "the-kamogawa-food-detectives-hisashi-kashiwai",
+          "cover": "covers/the-kamogawa-food-detectives-hisashi-kashiwai.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Marigold Mind Laundry",
+          "author": "JunGeun Yun",
+          "genre": "East Asian Fiction",
+          "id": "the-marigold-mind-laundry-jungeun-yun",
+          "cover": "covers/the-marigold-mind-laundry-jungeun-yun.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Midnight Library",
+          "author": "Matt Haig",
+          "genre": "Contemporary Fiction",
+          "id": "the-midnight-library-matt-haig",
+          "cover": "covers/the-midnight-library-matt-haig.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Nakano Thrift Shop",
+          "author": "Hiromi Kawakami",
+          "genre": "East Asian Fiction",
+          "id": "the-nakano-thrift-shop-hiromi-kawakami",
+          "cover": "covers/the-nakano-thrift-shop-hiromi-kawakami.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Old Man and the Sea",
+          "author": "Ernest Hemingway",
+          "genre": "Classics",
+          "id": "the-old-man-and-the-sea-ernest-hemingway",
+          "cover": "covers/the-old-man-and-the-sea-ernest-hemingway.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Palace of Illusions",
+          "author": "Chitra Banerjee Divakaruni",
+          "genre": "Mythology & Epics",
+          "id": "the-palace-of-illusions-chitra-banerjee-divakaruni",
+          "cover": "covers/the-palace-of-illusions-chitra-banerjee-divakaruni.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Power of Buddhism",
+          "author": "The Dalai Lama",
+          "genre": "Spirituality & Philosophy",
+          "id": "the-power-of-buddhism-the-dalai-lama",
+          "cover": "covers/the-power-of-buddhism-the-dalai-lama.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Rachel Incident",
+          "author": "Caroline O'Donoghue",
+          "genre": "Contemporary Fiction",
+          "id": "the-rachel-incident-caroline-o-donoghue",
+          "cover": "covers/the-rachel-incident-caroline-o-donoghue.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Seven Husbands of Evelyn Hugo",
+          "author": "Taylor Jenkins Reid",
+          "genre": "Contemporary Fiction",
+          "id": "the-seven-husbands-of-evelyn-hugo-taylor-jenkins-reid",
+          "cover": "covers/the-seven-husbands-of-evelyn-hugo-taylor-jenkins-reid.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Seven Year Slip",
+          "author": "Ashley Poston",
+          "genre": "Romance",
+          "id": "the-seven-year-slip-ashley-poston",
+          "cover": "covers/the-seven-year-slip-ashley-poston.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Silence of the Girls",
+          "author": "Pat Barker",
+          "genre": "Mythology & Epics",
+          "id": "the-silence-of-the-girls-pat-barker",
+          "cover": "covers/the-silence-of-the-girls-pat-barker.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Song of Achilles",
+          "author": "Madeline Miller",
+          "genre": "Mythology & Epics",
+          "id": "the-song-of-achilles-madeline-miller",
+          "cover": "covers/the-song-of-achilles-madeline-miller.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Stationery Shop of Tehran",
+          "author": "Marjan Kamali",
+          "genre": "Contemporary Fiction",
+          "id": "the-stationery-shop-of-tehran-marjan-kamali",
+          "cover": "covers/the-stationery-shop-of-tehran-marjan-kamali.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Unhoneymooners",
+          "author": "Christina Lauren",
+          "genre": "Romance",
+          "id": "the-unhoneymooners-christina-lauren",
+          "cover": "covers/the-unhoneymooners-christina-lauren.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Vegetarian",
+          "author": "Han Kang",
+          "genre": "East Asian Fiction",
+          "id": "the-vegetarian-han-kang",
+          "cover": "covers/the-vegetarian-han-kang.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Vulnerables",
+          "author": "Sigrid Nunez",
+          "genre": "Contemporary Fiction",
+          "id": "the-vulnerables-sigrid-nunez",
+          "cover": "covers/the-vulnerables-sigrid-nunez.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Wedding People",
+          "author": "Alison Espach",
+          "genre": "Contemporary Fiction",
+          "id": "the-wedding-people-alison-espach",
+          "cover": "covers/the-wedding-people-alison-espach.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "This Winter",
+          "author": "Alice Oseman",
+          "genre": "Romance",
+          "id": "this-winter-alice-oseman",
+          "cover": "covers/this-winter-alice-oseman.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Tom Lake",
+          "author": "Ann Patchett",
+          "genre": "Contemporary Fiction",
+          "id": "tom-lake-ann-patchett",
+          "cover": "covers/tom-lake-ann-patchett.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Tomorrow, and Tomorrow, and Tomorrow",
+          "author": "Gabrielle Zevin",
+          "genre": "Contemporary Fiction",
+          "id": "tomorrow-and-tomorrow-and-tomorrow-gabrielle-zevin",
+          "cover": "covers/tomorrow-and-tomorrow-and-tomorrow-gabrielle-zevin.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Tripura Rahasya",
+          "author": "Swami Sri Ramanananda Saraswathi",
+          "genre": "Spirituality & Philosophy",
+          "id": "tripura-rahasya-swami-sri-ramanananda-saraswathi",
+          "cover": "covers/tripura-rahasya-swami-sri-ramanananda-saraswathi.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Twist: The Art of Loving Yourself",
+          "author": "Gianna Mago",
+          "genre": "Nonfiction",
+          "id": "twist-the-art-of-loving-yourself-gianna-mago",
+          "cover": null,
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Twisted Love",
+          "author": "Ana Huang",
+          "genre": "Romance",
+          "id": "twisted-love-ana-huang",
+          "cover": "covers/twisted-love-ana-huang.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Unmind",
+          "author": "Siddharth Tripathi",
+          "genre": "Spirituality & Philosophy",
+          "id": "unmind-siddharth-tripathi",
+          "cover": "covers/unmind-siddharth-tripathi.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Vedanta: Book of Definitions",
+          "author": "Swami Tejomayananda",
+          "genre": "Spirituality & Philosophy",
+          "id": "vedanta-book-of-definitions-swami-tejomayananda",
+          "cover": null,
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Vishnu the Saviour",
+          "author": "Amar Chitra Katha",
+          "genre": "Mythology & Epics",
+          "id": "vishnu-the-saviour-amar-chitra-katha",
+          "cover": "covers/vishnu-the-saviour-amar-chitra-katha.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "We All Want Impossible Things",
+          "author": "Catherine Newman",
+          "genre": "Contemporary Fiction",
+          "id": "we-all-want-impossible-things-catherine-newman",
+          "cover": "covers/we-all-want-impossible-things-catherine-newman.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Welcome to the Hyunam-dong Bookshop",
+          "author": "Hwang Bo-reum",
+          "genre": "East Asian Fiction",
+          "id": "welcome-to-the-hyunam-dong-bookshop-hwang-bo-reum",
+          "cover": "covers/welcome-to-the-hyunam-dong-bookshop-hwang-bo-reum.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "What a Way to Go",
+          "author": "Bella Mackie",
+          "genre": "Mystery & Thriller",
+          "id": "what-a-way-to-go-bella-mackie",
+          "cover": "covers/what-a-way-to-go-bella-mackie.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "What You Are Looking For Is in the Library",
+          "author": "Michiko Aoyama",
+          "genre": "East Asian Fiction",
+          "id": "what-you-are-looking-for-is-in-the-library-michiko-aoyama",
+          "cover": "covers/what-you-are-looking-for-is-in-the-library-michiko-aoyama.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Wildfire",
+          "author": "Hannah Grace",
+          "genre": "Romance",
+          "seriesIndex": 2,
+          "id": "wildfire-hannah-grace",
+          "cover": "covers/wildfire-hannah-grace.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Winter in Sokcho",
+          "author": "Elisa Shua Dusapin",
+          "genre": "East Asian Fiction",
+          "id": "winter-in-sokcho-elisa-shua-dusapin",
+          "cover": "covers/winter-in-sokcho-elisa-shua-dusapin.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Writers & Lovers",
+          "author": "Lily King",
+          "genre": "Contemporary Fiction",
+          "id": "writers-lovers-lily-king",
+          "cover": "covers/writers-lovers-lily-king.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Yellowface",
+          "author": "R.F. Kuang",
+          "genre": "Contemporary Fiction",
+          "id": "yellowface-r-f-kuang",
+          "cover": "covers/yellowface-r-f-kuang.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Yugandhar",
+          "author": "Shivaji Sawant",
+          "genre": "Mythology & Epics",
+          "id": "yugandhar-shivaji-sawant",
+          "cover": "covers/yugandhar-shivaji-sawant.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        }
+      ]
+    },
+    {
+      "id": "swapnil",
+      "name": "Swapnil's Library",
+      "heading": "Welcome to Swapnil's Library",
+      "background": "refs/swapnil-bg.png",
+      "theme": "staircase",
+      "books": [
+        {
+          "title": "Normal People",
+          "author": "Sally Rooney",
+          "genre": "Literary Fiction",
+          "id": "normal-people-sally-rooney",
+          "cover": "covers/normal-people-sally-rooney.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Book Thief",
+          "author": "Markus Zusak",
+          "genre": "Literary Fiction",
+          "id": "the-book-thief-markus-zusak",
+          "cover": "covers/the-book-thief-markus-zusak.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "A Little Life",
+          "author": "Hanya Yanagihara",
+          "genre": "Literary Fiction",
+          "id": "a-little-life-hanya-yanagihara",
+          "cover": "covers/a-little-life-hanya-yanagihara.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Ballad of Never After",
+          "author": "Stephanie Garber",
+          "genre": "Fantasy & Sci-Fi",
+          "id": "the-ballad-of-never-after-stephanie-garber",
+          "cover": "covers/the-ballad-of-never-after-stephanie-garber.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Jane Eyre",
+          "author": "Charlotte Bronte",
+          "genre": "Classics",
+          "id": "jane-eyre-charlotte-bronte",
+          "cover": "covers/jane-eyre-charlotte-bronte.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Sense and Sensibility",
+          "author": "Jane Austen",
+          "genre": "Classics",
+          "id": "sense-and-sensibility-jane-austen",
+          "cover": "covers/sense-and-sensibility-jane-austen.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Emma",
+          "author": "Jane Austen",
+          "genre": "Classics",
+          "id": "emma-jane-austen",
+          "cover": "covers/emma-jane-austen.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Brothers Karamazov",
+          "author": "Fyodor Dostoevsky",
+          "genre": "Classics",
+          "id": "the-brothers-karamazov-fyodor-dostoevsky",
+          "cover": "covers/the-brothers-karamazov-fyodor-dostoevsky.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Song of Achilles",
+          "author": "Madeline Miller",
+          "genre": "Fantasy & Sci-Fi",
+          "id": "the-song-of-achilles-madeline-miller",
+          "cover": "covers/the-song-of-achilles-madeline-miller.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Night Circus",
+          "author": "Erin Morgenstern",
+          "genre": "Fantasy & Sci-Fi",
+          "id": "the-night-circus-erin-morgenstern",
+          "cover": "covers/the-night-circus-erin-morgenstern.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Book of Woman",
+          "author": "Osho",
+          "genre": "Philosophy & Poetry",
+          "id": "the-book-of-woman-osho",
+          "cover": "covers/the-book-of-woman-osho.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Collected Poems",
+          "author": "Sylvia Plath",
+          "genre": "Philosophy & Poetry",
+          "id": "the-collected-poems-sylvia-plath",
+          "cover": "covers/the-collected-poems-sylvia-plath.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Once Upon a Curfew",
+          "author": "Srishti Chaudhary",
+          "genre": "Indian Writing",
+          "id": "once-upon-a-curfew-srishti-chaudhary",
+          "cover": "covers/once-upon-a-curfew-srishti-chaudhary.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Republic",
+          "author": "Plato",
+          "genre": "Philosophy & Poetry",
+          "id": "the-republic-plato",
+          "cover": "covers/the-republic-plato.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Thus Spoke Zarathustra",
+          "author": "Friedrich Nietzsche",
+          "genre": "Philosophy & Poetry",
+          "id": "thus-spoke-zarathustra-friedrich-nietzsche",
+          "cover": "covers/thus-spoke-zarathustra-friedrich-nietzsche.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Namesake",
+          "author": "Jhumpa Lahiri",
+          "genre": "Indian Writing",
+          "id": "the-namesake-jhumpa-lahiri",
+          "cover": "covers/the-namesake-jhumpa-lahiri.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "October Junction",
+          "author": "Divya Prakash Dubey",
+          "genre": "Indian Writing",
+          "id": "october-junction-divya-prakash-dubey",
+          "cover": "covers/october-junction-divya-prakash-dubey.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Godaan",
+          "author": "Munshi Premchand",
+          "genre": "Indian Writing",
+          "id": "godaan-munshi-premchand",
+          "cover": "covers/godaan-munshi-premchand.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Gunahon Ka Devta",
+          "author": "Dharamvir Bharati",
+          "genre": "Indian Writing",
+          "id": "gunahon-ka-devta-dharamvir-bharati",
+          "cover": "covers/gunahon-ka-devta-dharamvir-bharati.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "A Bird on My Windowsill",
+          "author": "Manav Kaul",
+          "genre": "Indian Writing",
+          "id": "a-bird-on-my-windowsill-manav-kaul",
+          "cover": "covers/a-bird-on-my-windowsill-manav-kaul.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "A Temple of No Gods",
+          "author": "Manav Kaul",
+          "genre": "Indian Writing",
+          "id": "a-temple-of-no-gods-manav-kaul",
+          "cover": "covers/a-temple-of-no-gods-manav-kaul.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Ministry of Utmost Happiness",
+          "author": "Arundhati Roy",
+          "genre": "Indian Writing",
+          "id": "the-ministry-of-utmost-happiness-arundhati-roy",
+          "cover": "covers/the-ministry-of-utmost-happiness-arundhati-roy.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "There Are Rivers in the Sky",
+          "author": "Elif Shafak",
+          "genre": "Literary Fiction",
+          "id": "there-are-rivers-in-the-sky-elif-shafak",
+          "cover": "covers/there-are-rivers-in-the-sky-elif-shafak.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Lion Women of Tehran",
+          "author": "Marjan Kamali",
+          "genre": "Literary Fiction",
+          "id": "the-lion-women-of-tehran-marjan-kamali",
+          "cover": "covers/the-lion-women-of-tehran-marjan-kamali.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Letter to His Father",
+          "author": "Franz Kafka",
+          "genre": "Classics",
+          "id": "letter-to-his-father-franz-kafka",
+          "cover": "covers/letter-to-his-father-franz-kafka.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Letters to Milena",
+          "author": "Franz Kafka",
+          "genre": "Classics",
+          "id": "letters-to-milena-franz-kafka",
+          "cover": "covers/letters-to-milena-franz-kafka.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Castle",
+          "author": "Franz Kafka",
+          "genre": "Classics",
+          "id": "the-castle-franz-kafka",
+          "cover": "covers/the-castle-franz-kafka.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Shalimar the Clown",
+          "author": "Salman Rushdie",
+          "genre": "Indian Writing",
+          "id": "shalimar-the-clown-salman-rushdie",
+          "cover": "covers/shalimar-the-clown-salman-rushdie.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Idiot",
+          "author": "Fyodor Dostoevsky",
+          "genre": "Classics",
+          "id": "the-idiot-fyodor-dostoevsky",
+          "cover": "covers/the-idiot-fyodor-dostoevsky.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Knife",
+          "author": "Salman Rushdie",
+          "genre": "Nonfiction & Memoir",
+          "id": "knife-salman-rushdie",
+          "cover": "covers/knife-salman-rushdie.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Butter",
+          "author": "Asako Yuzuki",
+          "genre": "East Asian Fiction",
+          "id": "butter-asako-yuzuki",
+          "cover": "covers/butter-asako-yuzuki.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Kafka on the Shore",
+          "author": "Haruki Murakami",
+          "genre": "East Asian Fiction",
+          "id": "kafka-on-the-shore-haruki-murakami",
+          "cover": "covers/kafka-on-the-shore-haruki-murakami.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Birthday Girl",
+          "author": "Haruki Murakami",
+          "genre": "East Asian Fiction",
+          "id": "birthday-girl-haruki-murakami",
+          "cover": "covers/birthday-girl-haruki-murakami.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Whereabouts",
+          "author": "Jhumpa Lahiri",
+          "genre": "Literary Fiction",
+          "id": "whereabouts-jhumpa-lahiri",
+          "cover": "covers/whereabouts-jhumpa-lahiri.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "A House Without Windows",
+          "author": "Nadia Hashimi",
+          "genre": "Literary Fiction",
+          "id": "a-house-without-windows-nadia-hashimi",
+          "cover": "covers/a-house-without-windows-nadia-hashimi.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Girl Who Drank the Moon",
+          "author": "Kelly Barnhill",
+          "genre": "Fantasy & Sci-Fi",
+          "id": "the-girl-who-drank-the-moon-kelly-barnhill",
+          "cover": "covers/the-girl-who-drank-the-moon-kelly-barnhill.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Kim Jiyoung, Born 1982",
+          "author": "Cho Nam-Joo",
+          "genre": "East Asian Fiction",
+          "id": "kim-jiyoung-born-1982-cho-nam-joo",
+          "cover": "covers/kim-jiyoung-born-1982-cho-nam-joo.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Dear Life",
+          "author": "Alice Munro",
+          "genre": "Literary Fiction",
+          "id": "dear-life-alice-munro",
+          "cover": "covers/dear-life-alice-munro.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Rumi's Little Book of Life",
+          "author": "Rumi",
+          "genre": "Philosophy & Poetry",
+          "id": "rumi-s-little-book-of-life-rumi",
+          "cover": "covers/rumi-s-little-book-of-life-rumi.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Covenant of Water",
+          "author": "Abraham Verghese",
+          "genre": "Indian Writing",
+          "id": "the-covenant-of-water-abraham-verghese",
+          "cover": "covers/the-covenant-of-water-abraham-verghese.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Woman in the Window",
+          "author": "A.J. Finn",
+          "genre": "Mystery & Thriller",
+          "id": "the-woman-in-the-window-a-j-finn",
+          "cover": "covers/the-woman-in-the-window-a-j-finn.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Almond",
+          "author": "Won-pyung Sohn",
+          "genre": "East Asian Fiction",
+          "id": "almond-won-pyung-sohn",
+          "cover": "covers/almond-won-pyung-sohn.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Rumi's Little Book of Love and Laughter",
+          "author": "Rumi",
+          "genre": "Philosophy & Poetry",
+          "id": "rumi-s-little-book-of-love-and-laughter-rumi",
+          "cover": "covers/rumi-s-little-book-of-love-and-laughter-rumi.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Eleanor Oliphant Is Completely Fine",
+          "author": "Gail Honeyman",
+          "genre": "Literary Fiction",
+          "id": "eleanor-oliphant-is-completely-fine-gail-honeyman",
+          "cover": "covers/eleanor-oliphant-is-completely-fine-gail-honeyman.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Golden Legend",
+          "author": "Nadeem Aslam",
+          "genre": "Literary Fiction",
+          "id": "the-golden-legend-nadeem-aslam",
+          "cover": "covers/the-golden-legend-nadeem-aslam.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Hamlet",
+          "author": "William Shakespeare",
+          "genre": "Classics",
+          "id": "hamlet-william-shakespeare",
+          "cover": "covers/hamlet-william-shakespeare.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Lady with the Dog",
+          "author": "Anton Chekhov",
+          "genre": "Classics",
+          "id": "the-lady-with-the-dog-anton-chekhov",
+          "cover": "covers/the-lady-with-the-dog-anton-chekhov.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "A Midsummer Night's Dream",
+          "author": "William Shakespeare",
+          "genre": "Classics",
+          "id": "a-midsummer-night-s-dream-william-shakespeare",
+          "cover": "covers/a-midsummer-night-s-dream-william-shakespeare.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Tales from the Road",
+          "author": "Jack Townsend",
+          "genre": "Nonfiction & Memoir",
+          "id": "tales-from-the-road-jack-townsend",
+          "cover": "covers/tales-from-the-road-jack-townsend.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "I Who Have Never Known Men",
+          "author": "Jacqueline Harpman",
+          "genre": "Literary Fiction",
+          "id": "i-who-have-never-known-men-jacqueline-harpman",
+          "cover": "covers/i-who-have-never-known-men-jacqueline-harpman.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Harry Potter and the Philosopher's Stone",
+          "author": "J.K. Rowling",
+          "genre": "Fantasy & Sci-Fi",
+          "seriesIndex": 1,
+          "id": "harry-potter-and-the-philosopher-s-stone-j-k-rowling",
+          "cover": "covers/harry-potter-and-the-philosopher-s-stone-j-k-rowling.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Midnight Library",
+          "author": "Matt Haig",
+          "genre": "Literary Fiction",
+          "id": "the-midnight-library-matt-haig",
+          "cover": "covers/the-midnight-library-matt-haig.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Tale of Despereaux",
+          "author": "Kate DiCamillo",
+          "genre": "Children's",
+          "id": "the-tale-of-despereaux-kate-dicamillo",
+          "cover": "covers/the-tale-of-despereaux-kate-dicamillo.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Shadow of the Wind",
+          "author": "Carlos Ruiz Zafon",
+          "genre": "Literary Fiction",
+          "id": "the-shadow-of-the-wind-carlos-ruiz-zafon",
+          "cover": "covers/the-shadow-of-the-wind-carlos-ruiz-zafon.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "A Fine Balance",
+          "author": "Rohinton Mistry",
+          "genre": "Indian Writing",
+          "id": "a-fine-balance-rohinton-mistry",
+          "cover": "covers/a-fine-balance-rohinton-mistry.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Silas Marner",
+          "author": "George Eliot",
+          "genre": "Classics",
+          "id": "silas-marner-george-eliot",
+          "cover": "covers/silas-marner-george-eliot.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Left Hand of Darkness",
+          "author": "Ursula K. Le Guin",
+          "genre": "Fantasy & Sci-Fi",
+          "id": "the-left-hand-of-darkness-ursula-k-le-guin",
+          "cover": "covers/the-left-hand-of-darkness-ursula-k-le-guin.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The House of the Spirits",
+          "author": "Isabel Allende",
+          "genre": "Literary Fiction",
+          "id": "the-house-of-the-spirits-isabel-allende",
+          "cover": "covers/the-house-of-the-spirits-isabel-allende.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Invention of Wings",
+          "author": "Sue Monk Kidd",
+          "genre": "Literary Fiction",
+          "id": "the-invention-of-wings-sue-monk-kidd",
+          "cover": "covers/the-invention-of-wings-sue-monk-kidd.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Never Let Me Go",
+          "author": "Kazuo Ishiguro",
+          "genre": "Literary Fiction",
+          "id": "never-let-me-go-kazuo-ishiguro",
+          "cover": "covers/never-let-me-go-kazuo-ishiguro.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "So Long, See You Tomorrow",
+          "author": "William Maxwell",
+          "genre": "Classics",
+          "id": "so-long-see-you-tomorrow-william-maxwell",
+          "cover": "covers/so-long-see-you-tomorrow-william-maxwell.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Color Purple",
+          "author": "Alice Walker",
+          "genre": "Literary Fiction",
+          "id": "the-color-purple-alice-walker",
+          "cover": "covers/the-color-purple-alice-walker.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Sea, The Sea",
+          "author": "Iris Murdoch",
+          "genre": "Classics",
+          "id": "the-sea-the-sea-iris-murdoch",
+          "cover": "covers/the-sea-the-sea-iris-murdoch.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Heidi",
+          "author": "Johanna Spyri",
+          "genre": "Children's",
+          "id": "heidi-johanna-spyri",
+          "cover": "covers/heidi-johanna-spyri.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Remains of the Day",
+          "author": "Kazuo Ishiguro",
+          "genre": "Literary Fiction",
+          "id": "the-remains-of-the-day-kazuo-ishiguro",
+          "cover": "covers/the-remains-of-the-day-kazuo-ishiguro.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Death of Ivan Ilyich",
+          "author": "Leo Tolstoy",
+          "genre": "Classics",
+          "id": "the-death-of-ivan-ilyich-leo-tolstoy",
+          "cover": "covers/the-death-of-ivan-ilyich-leo-tolstoy.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Bluest Eye",
+          "author": "Toni Morrison",
+          "genre": "Literary Fiction",
+          "id": "the-bluest-eye-toni-morrison",
+          "cover": "covers/the-bluest-eye-toni-morrison.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Suite Francaise",
+          "author": "Irene Nemirovsky",
+          "genre": "Classics",
+          "id": "suite-francaise-irene-nemirovsky",
+          "cover": "covers/suite-francaise-irene-nemirovsky.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Good Earth",
+          "author": "Pearl S. Buck",
+          "genre": "Classics",
+          "id": "the-good-earth-pearl-s-buck",
+          "cover": "covers/the-good-earth-pearl-s-buck.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Pale Fire",
+          "author": "Vladimir Nabokov",
+          "genre": "Classics",
+          "id": "pale-fire-vladimir-nabokov",
+          "cover": "covers/pale-fire-vladimir-nabokov.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Story of My Teeth",
+          "author": "Valeria Luiselli",
+          "genre": "Literary Fiction",
+          "id": "the-story-of-my-teeth-valeria-luiselli",
+          "cover": "covers/the-story-of-my-teeth-valeria-luiselli.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Charlotte's Web",
+          "author": "E.B. White",
+          "genre": "Children's",
+          "id": "charlotte-s-web-e-b-white",
+          "cover": "covers/charlotte-s-web-e-b-white.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "We Have Always Lived in the Castle",
+          "author": "Shirley Jackson",
+          "genre": "Mystery & Thriller",
+          "id": "we-have-always-lived-in-the-castle-shirley-jackson",
+          "cover": "covers/we-have-always-lived-in-the-castle-shirley-jackson.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Wind-Up Bird Chronicle",
+          "author": "Haruki Murakami",
+          "genre": "East Asian Fiction",
+          "id": "the-wind-up-bird-chronicle-haruki-murakami",
+          "cover": "covers/the-wind-up-bird-chronicle-haruki-murakami.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Once and Future King",
+          "author": "T.H. White",
+          "genre": "Fantasy & Sci-Fi",
+          "id": "the-once-and-future-king-t-h-white",
+          "cover": "covers/the-once-and-future-king-t-h-white.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Tenant of Wildfell Hall",
+          "author": "Anne Bronte",
+          "genre": "Classics",
+          "id": "the-tenant-of-wildfell-hall-anne-bronte",
+          "cover": "covers/the-tenant-of-wildfell-hall-anne-bronte.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Heart Is a Lonely Hunter",
+          "author": "Carson McCullers",
+          "genre": "Classics",
+          "id": "the-heart-is-a-lonely-hunter-carson-mccullers",
+          "cover": "covers/the-heart-is-a-lonely-hunter-carson-mccullers.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Brief Wondrous Life of Oscar Wao",
+          "author": "Junot Diaz",
+          "genre": "Literary Fiction",
+          "id": "the-brief-wondrous-life-of-oscar-wao-junot-diaz",
+          "cover": "covers/the-brief-wondrous-life-of-oscar-wao-junot-diaz.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Giver",
+          "author": "Lois Lowry",
+          "genre": "Fantasy & Sci-Fi",
+          "id": "the-giver-lois-lowry",
+          "cover": "covers/the-giver-lois-lowry.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Poisonwood Bible",
+          "author": "Barbara Kingsolver",
+          "genre": "Literary Fiction",
+          "id": "the-poisonwood-bible-barbara-kingsolver",
+          "cover": "covers/the-poisonwood-bible-barbara-kingsolver.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Cloud Atlas",
+          "author": "David Mitchell",
+          "genre": "Literary Fiction",
+          "id": "cloud-atlas-david-mitchell",
+          "cover": "covers/cloud-atlas-david-mitchell.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Secret History",
+          "author": "Donna Tartt",
+          "genre": "Literary Fiction",
+          "id": "the-secret-history-donna-tartt",
+          "cover": "covers/the-secret-history-donna-tartt.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Prophet",
+          "author": "Kahlil Gibran",
+          "genre": "Philosophy & Poetry",
+          "id": "the-prophet-kahlil-gibran",
+          "cover": "covers/the-prophet-kahlil-gibran.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Finn Family Moomintroll",
+          "author": "Tove Jansson",
+          "genre": "Children's",
+          "id": "finn-family-moomintroll-tove-jansson",
+          "cover": "covers/finn-family-moomintroll-tove-jansson.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Eat, Pray, Love",
+          "author": "Elizabeth Gilbert",
+          "genre": "Nonfiction & Memoir",
+          "id": "eat-pray-love-elizabeth-gilbert",
+          "cover": "covers/eat-pray-love-elizabeth-gilbert.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Of Mice and Men",
+          "author": "John Steinbeck",
+          "genre": "Classics",
+          "id": "of-mice-and-men-john-steinbeck",
+          "cover": "covers/of-mice-and-men-john-steinbeck.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Great Trees of India",
+          "author": "Ruskin Bond",
+          "genre": "Nonfiction & Memoir",
+          "id": "great-trees-of-india-ruskin-bond",
+          "cover": "covers/great-trees-of-india-ruskin-bond.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "A Nation of Idiots",
+          "author": "Daksh Tyagi",
+          "genre": "Indian Writing",
+          "id": "a-nation-of-idiots-daksh-tyagi",
+          "cover": "covers/a-nation-of-idiots-daksh-tyagi.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Pumpkin Spice Cafe",
+          "author": "Laurie Gilmore",
+          "genre": "Romance",
+          "id": "the-pumpkin-spice-cafe-laurie-gilmore",
+          "cover": "covers/the-pumpkin-spice-cafe-laurie-gilmore.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Blue Umbrella",
+          "author": "Ruskin Bond",
+          "genre": "Indian Writing",
+          "id": "the-blue-umbrella-ruskin-bond",
+          "cover": "covers/the-blue-umbrella-ruskin-bond.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Great Train Journey",
+          "author": "Ruskin Bond",
+          "genre": "Nonfiction & Memoir",
+          "id": "the-great-train-journey-ruskin-bond",
+          "cover": "covers/the-great-train-journey-ruskin-bond.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Lallan Sweets",
+          "author": "Srishti Chaudhary",
+          "genre": "Indian Writing",
+          "id": "lallan-sweets-srishti-chaudhary",
+          "cover": "covers/lallan-sweets-srishti-chaudhary.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Anne of Green Gables",
+          "author": "L.M. Montgomery",
+          "genre": "Children's",
+          "id": "anne-of-green-gables-l-m-montgomery",
+          "cover": "covers/anne-of-green-gables-l-m-montgomery.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "My Grandmother Asked Me to Tell You She's Sorry",
+          "author": "Fredrik Backman",
+          "genre": "Literary Fiction",
+          "id": "my-grandmother-asked-me-to-tell-you-she-s-sorry-fredrik-backman",
+          "cover": "covers/my-grandmother-asked-me-to-tell-you-she-s-sorry-fredrik-backman.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "The Liars' Club",
+          "author": "Mary Karr",
+          "genre": "Nonfiction & Memoir",
+          "id": "the-liars-club-mary-karr",
+          "cover": "covers/the-liars-club-mary-karr.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Still Life",
+          "author": "Sarah Winman",
+          "genre": "Literary Fiction",
+          "id": "still-life-sarah-winman",
+          "cover": "covers/still-life-sarah-winman.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "We Should All Be Feminists",
+          "author": "Chimamanda Ngozi Adichie",
+          "genre": "Nonfiction & Memoir",
+          "id": "we-should-all-be-feminists-chimamanda-ngozi-adichie",
+          "cover": "covers/we-should-all-be-feminists-chimamanda-ngozi-adichie.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Assembly",
+          "author": "Natasha Brown",
+          "genre": "Literary Fiction",
+          "id": "assembly-natasha-brown",
+          "cover": "covers/assembly-natasha-brown.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Convenience Store Woman",
+          "author": "Sayaka Murata",
+          "genre": "East Asian Fiction",
+          "id": "convenience-store-woman-sayaka-murata",
+          "cover": "covers/convenience-store-woman-sayaka-murata.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        },
+        {
+          "title": "Euphoria",
+          "author": "Lily King",
+          "genre": "Literary Fiction",
+          "id": "euphoria-lily-king",
+          "cover": "covers/euphoria-lily-king.jpg",
+          "status": null,
+          "rating": null,
+          "thought": ""
+        }
+      ]
+    }
+  ]
+}

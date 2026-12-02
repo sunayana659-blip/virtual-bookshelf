@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120c07">
+  <title>The Enchanted Library</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./refs/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./refs/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-library="sunayana">
+  <!-- Two stacked background layers so switching libraries cross-fades -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__layer" id="bgA"></div>
+    <div class="backdrop__layer" id="bgB"></div>
+    <div class="backdrop__veil"></div>
+    <!-- Ambient light, dust and petals: above the image, behind everything you can click -->
+    <div class="ambient" id="ambient">
+      <canvas class="ambient__dust" id="dust"></canvas>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="The Enchanted Library">
+      <img class="brand__icon" src="./refs/favicon.png" width="28" height="28" alt="" aria-hidden="true">
+      The Enchanted Library
+    </a>
+
+    <nav class="tabs" role="tablist" aria-label="Choose a library" id="libraryTabs"></nav>
+
+    <div class="controls">
+      <button class="btn btn--ghost btn--icon" id="soundBtn" type="button" aria-pressed="false" aria-label="Sound off. Turn sound on">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/>
+          <g class="sound__waves" hidden><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g>
+          <g class="sound__mute"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g>
+        </svg>
+        <span class="btn__label">Sound off</span>
+      </button>
+      <button class="btn btn--ghost" id="addBtn" type="button">
+        <span aria-hidden="true">＋</span> <span class="btn__label">Add book</span>
+      </button>
+      <button class="btn btn--ghost" id="removeBtn" type="button" aria-pressed="false">
+        <span aria-hidden="true">−</span> <span class="btn__label">Remove books</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero">
+      <p class="eyebrow">A personal archive</p>
+      <h1 class="hero__title" id="heading">Welcome to Sunayana's Library</h1>
+      <p class="hero__count" id="volumeCount"></p>
+      <div class="search" role="search">
+        <svg class="search__icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input class="search__input" id="search" type="search" placeholder="Search by title or author" aria-label="Search this library by title or author" autocomplete="off" spellcheck="false">
+        <span class="search__count" id="searchCount" aria-live="polite"></span>
+        <kbd class="search__key" aria-hidden="true">/</kbd>
+      </div>
+      <div class="filters" id="filters" role="toolbar" aria-label="Filter the shelf"></div>
+    </section>
+
+    <p class="remove-hint" id="removeHint" hidden>Removing books: click a spine to take it off the shelf. <button type="button" class="link" id="doneRemoving">Done</button></p>
+
+    <section class="shelf" aria-label="Bookshelf">
+      <div class="shelf__scroller" id="shelfScroller">
+        <div class="shelf__row" id="shelfRow"></div>
+      </div>
+      <div class="shelf__plank" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <!-- Hover card -->
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <!-- Reader: the book pops forward and the parchment scroll unrolls beside it -->
+  <div class="reader" id="reader" hidden>
+    <div class="reader__stage" id="readerStage">
+      <div class="reader__slot" id="bookSlot">
+        <div class="book3d" id="book3d" aria-hidden="true">
+          <div class="book3d__face book3d__front" id="bookFront"></div>
+          <div class="book3d__face book3d__back"></div>
+          <div class="book3d__face book3d__left" id="bookSpineFace"></div>
+          <div class="book3d__face book3d__right"></div>
+          <div class="book3d__face book3d__top"></div>
+        </div>
+      </div>
+
+      <form class="parchment" id="scrollForm" role="dialog" aria-modal="true" aria-labelledby="scrollEyebrow" autocomplete="off" novalidate>
+        <div class="parchment__body">
+          <p class="parchment__eyebrow" id="scrollEyebrow">From the shelf</p>
+
+          <label class="pfield pfield--title">
+            <span class="pfield__label">Name of the book</span>
+            <input name="title" required maxlength="140">
+          </label>
+
+          <label class="pfield">
+            <span class="pfield__label">Author</span>
+            <input name="author" required maxlength="100">
+          </label>
+
+          <label class="pfield">
+            <span class="pfield__label">Genre</span>
+            <input name="genre" list="genreList" required maxlength="40" placeholder="Pick or write a genre">
+            <datalist id="genreList"></datalist>
+          </label>
+
+          <div class="pfield">
+            <span class="pfield__label" id="ratingLabel">Rating</span>
+            <div class="rating">
+              <div class="stars" id="stars" role="slider" tabindex="0"
+                   aria-labelledby="ratingLabel" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="Not rated"></div>
+              <span class="rating__value" id="ratingValue">—</span>
+              <button type="button" class="plink" id="clearRating">clear</button>
+            </div>
+          </div>
+
+          <label class="pfield">
+            <span class="pfield__label">Thoughts</span>
+            <input name="thought" maxlength="120" placeholder="One line to remember it by…">
+          </label>
+
+          <fieldset class="pfield status">
+            <legend class="pfield__label">Mark as</legend>
+            <label><input type="radio" name="status" value=""><span>No tag</span></label>
+            <label><input type="radio" name="status" value="tbr"><span>TBR</span></label>
+            <label><input type="radio" name="status" value="want"><span>Want to Buy</span></label>
+            <label><input type="radio" name="status" value="reading"><span>Reading</span></label>
+            <label><input type="radio" name="status" value="read"><span>Read</span></label>
+          </fieldset>
+
+          <div class="pfield cover-pick">
+            <span class="pfield__label">Cover</span>
+            <div class="cover-pick__row">
+              <label class="pbtn">
+                <input type="file" accept="image/*" id="coverUpload" hidden>
+                Upload image
+              </label>
+              <select id="coverSelect" aria-label="Choose a cover from the covers folder">
+                <option value="">or choose from covers/…</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="parchment__actions">
+            <button type="button" class="plink plink--danger" id="removeFromScroll">Remove from shelf</button>
+            <span class="parchment__saved" id="savedNote" aria-live="polite"></span>
+            <span class="spacer"></span>
+            <button type="button" class="pbtn" id="cancelScroll">Cancel</button>
+            <button type="submit" class="pbtn pbtn--wax" id="submitScroll">Done</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="ambient.js"></script>
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
