@@ -693,6 +693,7 @@
   async function closeReader({ dropAway = false } = {}) {
     if (reader.hidden || session.busy) return;
     session.busy = true;
+    slot.classList.remove("is-lifted");
     clearTimeout(saveTimer);
     reader.classList.add("is-closing");
 
@@ -932,6 +933,11 @@
     }, { passive: false });
     scroller.addEventListener("scroll", hideTooltip, { passive: true });
 
+    // On touch screens a tap lifts the resting book (and a second tap settles it back)
+    slot.addEventListener("click", () => {
+      if (matchMedia("(hover: none)").matches && reader.classList.contains("is-open")) slot.classList.toggle("is-lifted");
+    });
+
     // Click outside the book and scroll, or press Esc, to put the book back
     reader.addEventListener("pointerdown", (e) => {
       if (!e.target.closest(".parchment") && !e.target.closest(".book3d")) {
@@ -973,6 +979,10 @@
     form.addEventListener("change", (e) => { if (e.target.name === "status") sfx("tag", { tag: e.target.value || null }); });
     form.addEventListener("submit", submitScroll);
     $("#cancelScroll").addEventListener("click", () => closeReader());
+    $("#closeScroll").addEventListener("click", () => {
+      if (session.mode === "edit") saveNow();
+      closeReader();
+    });
     $("#removeFromScroll").addEventListener("click", async () => {
       const id = session.id;
       await closeReader({ dropAway: true });

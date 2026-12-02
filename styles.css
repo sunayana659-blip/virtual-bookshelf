@@ -759,6 +759,7 @@ body.is-removing .spine__remove { display: flex; }
 
 /* Parchment scroll (refs/scroll-ref.jpg, cut out) */
 .parchment:focus { outline: none; }
+.parchment__close { display: none; }   /* phones and tablets only (see the mobile section) */
 .parchment {
   --pw: min(440px, 42vw, calc(92vh / 1.63));
   position: relative;
@@ -1065,6 +1066,125 @@ body.is-removing .spine__remove { display: flex; }
   :root { --spine-scale: 0.75; }
 }
 
+/* ---------- Mobile (≤768px): own backgrounds, upright scroll, book resting on it ---------- */
+@media (max-width: 768px) {
+  /* portrait pictures made for phones (day for Sunayana, night for Swapnil) */
+  .backdrop__layer[data-theme="chandelier"] {
+    background-image: url("refs/mobile-bg-day.png") !important;
+    background-position: center 38%;
+    filter: blur(1.5px) saturate(1.02) brightness(0.8);
+  }
+  .backdrop__layer[data-theme="staircase"] {
+    background-image: url("refs/mobile-bg-night.png") !important;
+    background-position: center 38%;
+    filter: blur(1.5px) saturate(1.05) brightness(0.9);
+  }
+  /* the desktop light hotspots are placed on the desktop pictures; dust and petals stay */
+  .ambient__scene { display: none; }
+  /* darker at the top (heading, search, pills) and bottom (shelf) so text stays crisp over the bright window */
+  .backdrop__veil {
+    background: linear-gradient(to bottom, rgba(12, 7, 3, 0.72) 0%, rgba(12, 7, 3, 0.5) 34%, rgba(12, 7, 3, 0.18) 58%, rgba(12, 7, 3, 0.55) 100%);
+  }
+  body[data-library="swapnil"] .backdrop__veil {
+    background: linear-gradient(to bottom, rgba(6, 9, 20, 0.7) 0%, rgba(6, 9, 20, 0.45) 34%, rgba(6, 9, 20, 0.15) 58%, rgba(6, 9, 20, 0.55) 100%);
+  }
+  .hero__count, .eyebrow { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.7); }
+  .chip { background: rgba(18, 11, 6, 0.55); }
+  body[data-library="swapnil"] .chip { background: rgba(8, 12, 24, 0.55); }
+  .chip[aria-pressed="true"],
+  body[data-library="swapnil"] .chip[aria-pressed="true"] { background: rgba(246, 230, 196, 0.95); }
+  .search { background: rgba(18, 11, 6, 0.55); }
+  body[data-library="swapnil"] .search { background: rgba(8, 12, 24, 0.55); }
+
+  /* reader (laid out like book-tilt-ref): a big tilted book up top, resting on the top roll
+     of an upright scroll that holds the details; the room stays visible behind */
+  .reader {
+    background: linear-gradient(to bottom, rgba(10, 6, 3, 0.18) 0%, rgba(10, 6, 3, 0.38) 45%, rgba(10, 6, 3, 0.6) 100%);
+    backdrop-filter: blur(2.5px);
+    -webkit-backdrop-filter: blur(2.5px);
+  }
+  body[data-library="swapnil"] .reader {
+    background: linear-gradient(to bottom, rgba(6, 9, 20, 0.15) 0%, rgba(6, 9, 20, 0.35) 45%, rgba(6, 9, 20, 0.6) 100%);
+  }
+  .reader__stage {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0;
+    padding: calc(34px + env(safe-area-inset-top)) 8px calc(30px + env(safe-area-inset-bottom));   /* room for the lift */
+  }
+  .reader__slot {
+    --bh: min(36vh, 300px);
+    position: relative;
+    z-index: 2;
+    margin-bottom: -34px;          /* rests on the scroll's top roll */
+    filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.4));
+    transform-origin: 50% 90%;
+    transition: transform 380ms cubic-bezier(.2, .8, .2, 1), filter 380ms;
+  }
+  /* a gentle tilt once the book has landed (the flight itself is measured untilted) */
+  .reader.is-open .reader__slot {
+    transform: perspective(1000px) rotateX(7deg) rotate(-4deg);   /* leans back a little, like the reference */
+    transition: transform 600ms cubic-bezier(.2, .8, .2, 1) 650ms, filter 380ms;
+  }
+  .reader.is-closing .reader__slot { transform: none; transition-delay: 0s; }
+  .reader.is-open .reader__slot.is-lifted {
+    transform: translateY(-12px) perspective(1000px) rotateX(2deg) rotate(-1deg) scale(1.04);
+    filter: drop-shadow(0 24px 26px rgba(0, 0, 0, 0.5));
+    transition-delay: 0s;
+  }
+  @media (hover: hover) {
+    .reader.is-open .reader__slot:hover {
+      transform: translateY(-12px) perspective(1000px) rotateX(2deg) rotate(-1deg) scale(1.04);
+      filter: drop-shadow(0 24px 26px rgba(0, 0, 0, 0.5));
+      transition-delay: 0s;
+    }
+  }
+  .reader__slot { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+  /* upright scroll: the rolls keep their shape, only the plain paper between them grows */
+  .parchment {
+    --pw: min(460px, 96vw);
+    --roll-top: calc(var(--pw) * 132 / 538);
+    --roll-bottom: calc(var(--pw) * 127 / 538);
+    aspect-ratio: auto;
+    min-height: calc(var(--pw) * 655 / 538);
+    background: none;
+    border-style: solid;
+    border-color: transparent;
+    border-width: var(--roll-top) 0 var(--roll-bottom);
+    border-image: url("refs/mobile-scroll.png") 132 0 127 0 fill / var(--roll-top) 0 var(--roll-bottom) stretch;
+    font-size: max(14px, calc(var(--pw) / 440 * 16px));
+  }
+  .parchment__body {
+    position: relative;
+    inset: auto;
+    padding: 0.4em 11% 0.6em 16%;   /* clear of the torn paper edges */
+    overflow: visible;
+  }
+  /* round close button in the corner of the details, as in the reference */
+  .parchment__close {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 0.2em;
+    right: 10%;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid rgba(59, 41, 20, 0.28);
+    border-radius: 50%;
+    background: rgba(255, 246, 224, 0.55);
+    color: var(--parchment-ink);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 200ms, transform 150ms;
+  }
+  .parchment__close:active { transform: scale(0.94); background: rgba(255, 246, 224, 0.85); }
+  .parchment__eyebrow { padding-right: 44px; }
+}
+
 /* ---------- Phones ---------- */
 @media (max-width: 640px) {
   html, body { height: 100dvh; }
@@ -1115,13 +1235,13 @@ body.is-removing .spine__remove { display: flex; }
   .shelf__plank { height: calc(26px + env(safe-area-inset-bottom)); }
   .remove-hint { margin: 10px 16px 0; font-size: 13px; }
 
-  /* the open book sits small above its scroll; the scroll fills the width */
-  .reader__stage {
-    gap: 12px;
-    padding: calc(18px + env(safe-area-inset-top)) 8px calc(28px + env(safe-area-inset-bottom));
-  }
-  .reader__slot { --bh: min(24vh, 200px); }
-  .parchment { --pw: min(440px, 98vw); }
+  .reader__slot { --bh: min(34vh, 280px); }
+  /* 16px stops iOS Safari zooming in when a field is tapped */
+  .parchment .pfield input:not([type="radio"]):not([type="file"]),
+  .parchment select { font-size: 16px; }
+  .parchment .pfield--title input { font-size: 21px !important; }
+  .cover-pick__row { flex-wrap: wrap; }
+  .cover-pick select { flex: 1 1 100%; min-width: 0; }
   .tooltip { display: none; }
 }
 
