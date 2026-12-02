@@ -2,8 +2,8 @@
   "libraries": [
     {
       "id": "sunayana",
-      "name": "Sunayana's Shelf",
-      "heading": "Welcome to Sunayana's Library",
+      "name": "Sunayana",
+      "heading": "Welcome to Sunayana's Shelf",
       "background": "refs/sunayana-bg.png",
       "theme": "chandelier",
       "books": [
@@ -1524,8 +1524,8 @@
     },
     {
       "id": "swapnil",
-      "name": "Swapnil's Shelf",
-      "heading": "Welcome to Swapnil's Library",
+      "name": "Swapnil",
+      "heading": "Welcome to Swapnil's Shelf",
       "background": "refs/swapnil-bg.png",
       "theme": "staircase",
       "books": [

@@ -255,7 +255,7 @@
     $("#heading").textContent = lib.heading;
     $("#volumeCount").textContent = `${currentBooks.length} volumes`;
     const SITE = "Sunayana's Library";
-    document.title = lib.id === "sunayana" ? SITE : `${lib.name} · ${SITE}`;
+    document.title = lib.id === "sunayana" ? SITE : `${lib.name}'s Shelf · ${SITE}`;
 
     const genreCounts = new Map();
     const statusCounts = { tbr: 0, want: 0, reading: 0, read: 0 };
@@ -630,7 +630,7 @@
 
     const lib = library();
     const adding = session.mode === "add";
-    $("#scrollEyebrow").textContent = adding ? `A new book for ${lib.name}` : `From ${lib.name}`;
+    $("#scrollEyebrow").textContent = adding ? `A new book for ${lib.name}'s shelf` : `From ${lib.name}'s shelf`;
     $("#removeFromScroll").hidden = adding;
     $("#cancelScroll").hidden = !adding;
     $("#submitScroll").textContent = adding ? "Place on shelf" : "Done";
