@@ -1,7 +1,9 @@
 /* The Enchanted Library — virtual bookshelf
    Data:   books.json (both libraries) + covers/ (slugify(title)-slugify(author).jpg)
    Edits:  everything you change (ratings, thoughts, TBR / Want to Buy, edits, added and
-           removed books, uploaded covers) is kept per library in localStorage. */
+           removed books, uploaded covers) is kept per library. When the site is served by
+           server.py it is shared through /api/edits, so every device sees the same shelves;
+           localStorage keeps a copy for offline use and for plain static hosting. */
 
 (() => {
   "use strict";
@@ -10,6 +12,8 @@
   const LEGACY_KEY = "enchanted-library:v1";
   const LAST_LIBRARY_KEY = "enchanted-library:current";
   const COVERS_DIR = "covers/";
+  const SYNC_URL = "api/edits";
+  const SYNCED_KEY = "enchanted-library:synced";   // set once this browser's own edits were shared
 
   const STATUS_LABEL = { tbr: "TBR", want: "Want to Buy", reading: "Currently Reading", read: "Read" };
 
@@ -90,6 +94,11 @@
   }
 
   function saveEdits() {
+    if (sync.on) {                         // the shared copy on the server is the real save
+      cacheLocally();
+      schedulePush();
+      return true;
+    }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.edits));
       return true;
@@ -98,6 +107,138 @@
       toast("Couldn't save: browser storage is full. Try a smaller cover image.");
       return false;
     }
+  }
+
+  // ---------- sharing changes between devices (server.py) ----------
+
+  const sync = { on: false, version: 0, base: {}, dirty: false, pushing: false, timer: 0 };
+  const clone = (o) => JSON.parse(JSON.stringify(o ?? {}));
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  function cacheLocally() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.edits)); } catch { /* full: the server still has it */ }
+  }
+
+  /** Applies what changed on this device (base → mine) on top of the server's copy (theirs). */
+  function mergeEdits(theirs, base, mine) {
+    const out = clone(theirs);
+    for (const lib of new Set([...Object.keys(base || {}), ...Object.keys(mine || {})])) {
+      const b = base?.[lib] || {}, m = mine?.[lib] || {};
+      const o = (out[lib] ||= {});
+      o.added ||= []; o.removed ||= []; o.overrides ||= {};
+      // added books, by id
+      const bAdded = new Map((b.added || []).map((x) => [x.id, x]));
+      const mAdded = new Map((m.added || []).map((x) => [x.id, x]));
+      for (const [id, book] of mAdded) {
+        if (same(book, bAdded.get(id))) continue;
+        const i = o.added.findIndex((x) => x.id === id);
+        if (i === -1) o.added.push(book); else o.added[i] = book;
+      }
+      for (const id of bAdded.keys()) if (!mAdded.has(id)) o.added = o.added.filter((x) => x.id !== id);
+      // removed books
+      const bRem = new Set(b.removed || []), mRem = new Set(m.removed || []);
+      const rem = new Set(o.removed);
+      for (const id of mRem) if (!bRem.has(id)) rem.add(id);
+      for (const id of bRem) if (!mRem.has(id)) rem.delete(id);
+      o.removed = [...rem];
+      // changes to the original books, field by field
+      const bo = b.overrides || {}, mo = m.overrides || {};
+      for (const id of new Set([...Object.keys(bo), ...Object.keys(mo)])) {
+        if (!(id in mo)) { delete o.overrides[id]; continue; }
+        const t = (o.overrides[id] ||= {});
+        for (const k of new Set([...Object.keys(bo[id] || {}), ...Object.keys(mo[id])])) {
+          if (same(mo[id][k], bo[id]?.[k])) continue;
+          if (k in mo[id]) t[k] = mo[id][k]; else delete t[k];
+        }
+      }
+    }
+    return out;
+  }
+
+  /** On start: use the shared copy, folding in anything this browser saved before sharing existed. */
+  async function startSync() {
+    let store;
+    try {
+      const r = await fetch(SYNC_URL, { cache: "no-store" });
+      if (!r.ok) return;                       // plain static hosting: stay with this browser's copy
+      store = await r.json();
+    } catch { return; }
+    sync.on = true;
+    sync.version = store.version;
+    sync.base = clone(store.edits);
+    if (!localStorage.getItem(SYNCED_KEY) && Object.keys(state.edits).length) {
+      state.edits = mergeEdits(store.edits, {}, state.edits);   // first time on this browser
+      sync.dirty = true;
+      await push();
+    } else {
+      state.edits = clone(store.edits);
+    }
+    try { localStorage.setItem(SYNCED_KEY, "1"); } catch {}
+    cacheLocally();
+  }
+
+  function schedulePush() {
+    sync.dirty = true;
+    clearTimeout(sync.timer);
+    sync.timer = setTimeout(push, 250);
+  }
+
+  async function push() {
+    if (sync.pushing || !sync.dirty) return;
+    sync.pushing = true;
+    try {
+      for (let tries = 0; sync.dirty && tries < 5; tries++) {
+        const sending = clone(state.edits);
+        sync.dirty = false;
+        const r = await fetch(SYNC_URL, {
+          method: "PUT", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ base: sync.version, edits: sending }),
+        });
+        if (r.ok) {
+          sync.version = (await r.json()).version;
+          sync.base = sending;
+        } else if (r.status === 409) {
+          // another device saved first: keep both sets of changes
+          const store = await r.json();
+          state.edits = mergeEdits(store.edits, sync.base, state.edits);
+          sync.version = store.version;
+          sync.base = clone(store.edits);
+          sync.dirty = true;
+          cacheLocally();
+          refreshView();
+        } else {
+          sync.dirty = true;
+          if (r.status === 413) toast("Couldn't save: that cover image is too large. Try a smaller one.");
+          break;
+        }
+      }
+    } catch {
+      sync.dirty = true;                       // offline: try again on the next check
+    } finally {
+      sync.pushing = false;
+    }
+  }
+
+  /** Picks up changes made on another device (when the page comes back into view, and every 15s). */
+  async function pull() {
+    if (!sync.on || document.hidden) return;
+    if (sync.dirty) return push();
+    try {
+      const r = await fetch(SYNC_URL, { cache: "no-store" });
+      if (!r.ok) return;
+      const store = await r.json();
+      if (store.version === sync.version || sync.dirty || sync.pushing) return;
+      state.edits = mergeEdits(store.edits, sync.base, state.edits);
+      sync.version = store.version;
+      sync.base = clone(store.edits);
+      cacheLocally();
+      refreshView();
+    } catch { /* offline */ }
+  }
+
+  /** Re-draws the shelf with new data. If a book is open, closing it re-draws the shelf anyway. */
+  function refreshView() {
+    if (state.current && reader.hidden) render({ keepScroll: true });
   }
 
   function editsFor(libId) {
@@ -1017,6 +1158,12 @@
     ]);
     state.libraries = data.libraries;
     state.coverFiles = coverFiles;
+    await startSync();
+    if (sync.on) {
+      setInterval(pull, 15000);
+      document.addEventListener("visibilitychange", pull);
+      addEventListener("focus", pull);
+    }
 
     // ?library=swapnil opens a specific library; otherwise reopen the last one viewed
     const wanted = new URLSearchParams(location.search).get("library") || localStorage.getItem(LAST_LIBRARY_KEY);

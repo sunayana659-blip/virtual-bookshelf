@@ -1,3 +1,5 @@
 .DS_Store
 refs/animation-ref.mov
 refs:
+library-edits.json
+library-edits.json.tmp
