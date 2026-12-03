@@ -219,15 +219,22 @@
     }
   }
 
-  /** Picks up changes made on another device (when the page comes back into view, and every 15s). */
+  /** Picks up changes made on another device: every few seconds, and as soon as the page comes back into view. */
   async function pull() {
     if (!sync.on || document.hidden) return;
     if (sync.dirty) return push();
     try {
-      const r = await fetch(SYNC_URL, { cache: "no-store" });
+      const r = await fetch(`${SYNC_URL}?since=${sync.version}`, { cache: "no-store" });
       if (!r.ok) return;
       const store = await r.json();
-      if (store.version === sync.version || sync.dirty || sync.pushing) return;
+      if (store.unchanged || store.version === sync.version || sync.dirty || sync.pushing) return;
+      if (store.version < sync.version) {
+        // the shared copy was reset (e.g. the file deleted): put this device's shelves back, don't wipe them
+        sync.version = store.version;
+        sync.base = clone(store.edits);
+        state.edits = mergeEdits(store.edits, {}, state.edits);
+        return schedulePush();
+      }
       state.edits = mergeEdits(store.edits, sync.base, state.edits);
       sync.version = store.version;
       sync.base = clone(store.edits);
@@ -1160,7 +1167,7 @@
     state.coverFiles = coverFiles;
     await startSync();
     if (sync.on) {
-      setInterval(pull, 15000);
+      setInterval(pull, 3000);
       document.addEventListener("visibilitychange", pull);
       addEventListener("focus", pull);
     }

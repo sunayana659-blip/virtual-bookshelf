@@ -13,12 +13,14 @@ import sys
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 EDITS_FILE = os.path.join(ROOT, "library-edits.json")
 API_PATH = "/api/edits"
 MAX_BODY = 40 * 1024 * 1024  # uploaded covers travel inside the edits, so allow room
 lock = threading.Lock()
+seen = set()  # devices that have connected, for the log
 
 
 def read_store():
@@ -49,8 +51,17 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path.split("?")[0] == API_PATH:
+            ip = self.client_address[0]
+            if ip not in seen:
+                seen.add(ip)
+                sys.stderr.write("device connected and sharing changes: %s\n" % ip)
             with lock:
-                return self.send_json(200, read_store())
+                store = read_store()
+            # ?since=<version>: a quick "anything new?" check that skips the data when nothing changed
+            since = parse_qs(urlparse(self.path).query).get("since", [None])[0]
+            if since is not None and since == str(store["version"]):
+                return self.send_json(200, {"version": store["version"], "unchanged": True})
+            return self.send_json(200, store)
         if os.path.basename(self.path.split("?")[0]).startswith("library-edits.json"):
             return self.send_error(404)  # only through the API
         return super().do_GET()
@@ -84,7 +95,7 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def log_message(self, fmt, *args):
-        if self.path.startswith(API_PATH) and self.command == "PUT":
+        if self.path.startswith(API_PATH) and self.command == "PUT" and args and str(args[1]) == "200":
             sys.stderr.write("saved changes from %s\n" % self.client_address[0])
 
 
