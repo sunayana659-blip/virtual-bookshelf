@@ -14,6 +14,7 @@
   const COVERS_DIR = "covers/";
   const SYNC_URL = "api/edits";
   const SYNCED_KEY = "enchanted-library:synced";   // set once this browser's own edits were shared
+  const PASSCODE_KEY = "enchanted-library:passcode"; // lets this device save to the shared shelves
 
   const STATUS_LABEL = { tbr: "TBR", want: "Want to Buy", reading: "Currently Reading", read: "Read" };
 
@@ -111,7 +112,7 @@
 
   // ---------- sharing changes between devices (server.py) ----------
 
-  const sync = { on: false, version: 0, base: {}, dirty: false, pushing: false, timer: 0 };
+  const sync = { on: false, version: 0, base: {}, dirty: false, pushing: false, timer: 0, localOnly: false };
   const clone = (o) => JSON.parse(JSON.stringify(o ?? {}));
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -179,6 +180,7 @@
 
   function schedulePush() {
     sync.dirty = true;
+    if (sync.localOnly) return;
     clearTimeout(sync.timer);
     sync.timer = setTimeout(push, 250);
   }
@@ -191,9 +193,19 @@
         const sending = clone(state.edits);
         sync.dirty = false;
         const r = await fetch(SYNC_URL, {
-          method: "PUT", headers: { "Content-Type": "application/json" },
+          method: "PUT",
+          headers: { "Content-Type": "application/json", "X-Edit-Key": localStorage.getItem(PASSCODE_KEY) || "" },
           body: JSON.stringify({ base: sync.version, edits: sending }),
         });
+        if (r.status === 401) {
+          // first save on this device (or a changed passcode): ask once, then try again
+          sync.dirty = true;
+          const code = prompt("Enter your library passcode to save this change to all your devices.\n(You'll only be asked once on this device.)");
+          if (code) { try { localStorage.setItem(PASSCODE_KEY, code.trim()); } catch {} continue; }
+          sync.localOnly = true;
+          toast("Saved on this device only. Reload the page to enter the passcode and share your changes.");
+          break;
+        }
         if (r.ok) {
           sync.version = (await r.json()).version;
           sync.base = sending;
@@ -222,7 +234,7 @@
   /** Picks up changes made on another device: every few seconds, and as soon as the page comes back into view. */
   async function pull() {
     if (!sync.on || document.hidden) return;
-    if (sync.dirty) return push();
+    if (sync.dirty) return sync.localOnly ? undefined : push();
     try {
       const r = await fetch(`${SYNC_URL}?since=${sync.version}`, { cache: "no-store" });
       if (!r.ok) return;
@@ -1167,7 +1179,8 @@
     state.coverFiles = coverFiles;
     await startSync();
     if (sync.on) {
-      setInterval(pull, 3000);
+      // check every few seconds while you're looking at the page; on coming back, check at once
+      setInterval(() => { if (document.hasFocus()) pull(); }, 4000);
       document.addEventListener("visibilitychange", pull);
       addEventListener("focus", pull);
     }
