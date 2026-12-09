@@ -412,7 +412,11 @@
 
   function renderHero() {
     const lib = library();
-    $("#heading").textContent = lib.heading;
+    // "Welcome to" in a slim italic, the shelf's name in the big script (like font-ref.png)
+    const m = /^(welcome to)\s+(.+)$/i.exec(lib.heading.replace(/'/g, "\u2019"));   // curly apostrophe suits the script
+    $("#heading").innerHTML = m
+      ? `<span class="hero__pre">${escapeHtml(m[1])}</span> <span class="hero__name">${escapeHtml(m[2])}</span>`
+      : `<span class="hero__name">${escapeHtml(lib.heading)}</span>`;
     $("#volumeCount").textContent = `${currentBooks.length} volumes`;
     const SITE = "Sunayana's Library";
     document.title = lib.id === "sunayana" ? SITE : `${lib.name}'s Shelf · ${SITE}`;
