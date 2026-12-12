@@ -15,7 +15,145 @@
   const SYNC_URL = "api/edits";
   const SYNCED_KEY = "enchanted-library:synced";   // set once this browser's own edits were shared
   const PASSCODE_KEY = "enchanted-library:passcode"; // lets this device save to the shared shelves
+const SUPABASE_URL = "https://coizytslggcmguvalbze.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_T6bsZiPBBzGq2DMfM1ZT_g_uNmV5Xde"; // paste your publishable key here
+  const sb = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+  let isEditor = false;
+  let currentUserEmail = null;
+
+  async function refreshEditorAccess() {
+    isEditor = false;
+    currentUserEmail = null;
+    if (!sb) { applyEditorMode(); return; }
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      const email = session?.user?.email?.trim().toLowerCase();
+      if (!email) { applyEditorMode(); return; }
+      currentUserEmail = email;
+      const { data, error } = await sb
+        .from("allowed_editors")
+        .select("email")
+        .ilike("email", email)
+        .limit(1);
+      isEditor = !error && Array.isArray(data) && data.length > 0;
+    } catch {
+      isEditor = false;
+    }
+    applyEditorMode();
+  }
+
+  function applyEditorMode() {
+    document.body.classList.toggle("is-editor", isEditor);
+    const hideForViewers = ["#addBtn", "#removeBtn", "#removeFromScroll", "#submitScroll"];
+    for (const sel of hideForViewers) {
+      const el = $(sel);
+      if (el) el.hidden = !isEditor;
+    }
+    if (!isEditor && state.removing) setRemoving(false);
+    const controls = form?.querySelectorAll("input, textarea, select");
+    controls?.forEach((ctrl) => {
+      if (ctrl.name === "status") {
+        ctrl.disabled = !isEditor;
+      } else if (ctrl.type === "file") {
+        ctrl.disabled = !isEditor;
+      } else {
+        ctrl.readOnly = !isEditor;
+      }
+    });updateAuthButtonLabel();
+  }
+
+  async function sendEditorMagicLink(email) {
+    if (!sb) return toast("Supabase client isn't loaded.");
+    const clean = String(email || "").trim();
+    if (!clean) return toast("Enter your editor email first.");
+    const { error } = await sb.auth.signInWithOtp({
+      email: clean,
+      options: { emailRedirectTo: window.location.origin },
+    });
+    if (error) toast(`Couldn't send link: ${escapeHtml(error.message)}`);
+    else toast(`Magic sign-in link sent to <em>${escapeHtml(clean)}</em>.`);
+  }
+
+  async function signOutEditor() {
+    if (!sb) return;
+    await sb.auth.signOut();
+    await refreshEditorAccess();
+    toast("Signed out of editor mode.");
+  }function mapDbRowToBook(row) {
+    return {
+      id: row.id,
+      title: row.title || "",
+      author: row.author || "",
+      genre: row.genre || "Uncategorized",
+      rating: clampRating(row.rating),
+      thought: row.review || "",
+      cover: row.cover_url || null,
+      status: null,
+    };
+  }
+
+  function mapBookToDbRow(book, shelfId) {
+    return {
+      id: book.id,
+      shelf: shelfId,
+      title: book.title,
+      author: book.author,
+      genre: book.genre,
+      rating: book.rating ?? null,
+      review: book.thought || null,
+      cover_url: book.cover || null,
+      updated_by: currentUserEmail || null,
+    };
+  }
+
+  async function loadBooksFromSupabase() {
+    if (!sb || !state.libraries.length) return;
+    const { data, error } = await sb.from("books").select("*");
+    if (error || !Array.isArray(data) || !data.length) return;
+
+    const byShelf = new Map();
+    for (const row of data) {
+      const shelfId = row.shelf || state.libraries[0].id;
+      if (!byShelf.has(shelfId)) byShelf.set(shelfId, []);
+      byShelf.get(shelfId).push(mapDbRowToBook(row));
+    }
+
+    for (const lib of state.libraries) {
+      if (byShelf.has(lib.id)) {
+        lib.books = byShelf.get(lib.id);
+      }
+    }
+  }
+
+  async function upsertBookToSupabase(book, shelfId = state.current) {
+    if (!sb || !isEditor || !book) return;
+    const { error } = await sb
+      .from("books")
+      .upsert(mapBookToDbRow(book, shelfId), { onConflict: "id" });
+    if (error) {
+      console.error(error);
+      toast(`Supabase save failed: ${escapeHtml(error.message)}`);
+    }
+  }
+
+  async function deleteBookFromSupabase(id) {
+    if (!sb || !isEditor || !id) return;
+    const { error } = await sb.from("books").delete().eq("id", id);
+    if (error) {
+      console.error(error);
+      toast(`Supabase delete failed: ${escapeHtml(error.message)}`);
+    }
+  }
+
+  function updateAuthButtonLabel() {
+    const btn = $("#editorAuthBtn");
+    if (!btn) return;
+    const label = $(".btn__label", btn) || btn;
+    label.textContent = isEditor
+      ? `Signed in (${currentUserEmail || "Editor"}) · Sign out`
+      : "Editor sign in";
+  }
   const STATUS_LABEL = { tbr: "TBR", want: "Want to Buy", reading: "Currently Reading", read: "Read" };
 
   // Order of genre groups along the shelf; anything else goes last, A–Z.
@@ -285,7 +423,12 @@
     const added = ed.added.find((b) => b.id === id);
     if (added) Object.assign(added, patch);
     else ed.overrides[id] = { ...(ed.overrides[id] || {}), ...patch };
-    return saveEdits();
+    const ok = saveEdits();
+if (ok) {
+  const updated = shelfBooks(library()).find((b) => b.id === id);
+  if (updated) upsertBookToSupabase(updated, state.current);
+}
+return ok;;
   }
 
   const genreRank = (g) => { const i = GENRE_ORDER.indexOf(g); return i === -1 ? GENRE_ORDER.length : i; };
@@ -825,6 +968,7 @@
   }
 
   async function openAdd() {
+    if (!isEditor) { toast("Sign in as editor to add books."); return; }
     if (session.busy || !reader.hidden) return;
     setRemoving(false);
     session.busy = true;
@@ -921,6 +1065,7 @@
 
   /** Every change on the scroll is saved as you make it. */
   function autosave() {
+    if (!isEditor) return;
     livePreview();
     if (session.mode !== "edit") return;
     clearTimeout(saveTimer);
@@ -944,6 +1089,7 @@
   }
 
   async function submitScroll(e) {
+    if (!isEditor) { toast("Sign in as editor to add books."); return; }
     e.preventDefault();
     if (session.busy) return;
     if (session.mode === "edit") { saveNow(); return closeReader(); }
@@ -972,7 +1118,8 @@
       ed.added.push({ id: newId, title: v.title, author: v.author, cover: null, ...details });
     }
     if (!saveEdits()) return;
-
+const created = shelfBooks(lib).find((b) => b.id === newId);
+if (created) upsertBookToSupabase(created, lib.id);
     // keep the current filter only if the new book shows up under it
     if (!matchesFilter({ genre: v.genre, status: v.status })) state.filter = { type: "all", value: null };
     session.id = newId;
@@ -1001,6 +1148,7 @@
   }
 
   async function useCover(src) {
+    if (!isEditor) return;
     if (!src) return;
     if (session.mode === "edit") {
       if (!updateBook(session.id, { cover: src })) return;
@@ -1022,6 +1170,7 @@
   // ---------- remove ----------
 
   function removeBook(id, { animate = true } = {}) {
+    if (!isEditor) { toast("Sign in as editor to remove books."); return; }
     const lib = library();
     const ed = editsFor(lib.id);
     const book = findBook(id);
@@ -1032,6 +1181,7 @@
     if (addedCopy) ed.added.splice(addedIdx, 1);
     else ed.removed.push(id);
     saveEdits();
+    deleteBookFromSupabase(id);
     hideTooltip();
     sfx("remove");
 
@@ -1049,6 +1199,7 @@
   }
 
   function setRemoving(on) {
+    if (!isEditor && on) { toast("Sign in as editor to remove books."); return; }
     state.removing = on;
     document.body.classList.toggle("is-removing", on);
     $("#removeBtn").setAttribute("aria-pressed", String(on));
@@ -1161,7 +1312,14 @@
     $("#addBtn").addEventListener("click", openAdd);
     $("#removeBtn").addEventListener("click", () => setRemoving(!state.removing));
     $("#doneRemoving").addEventListener("click", () => setRemoving(false));
-
+$("#editorAuthBtn")?.addEventListener("click", async () => {
+  if (isEditor) {
+    await signOutEditor();
+  } else {
+    const email = prompt("Enter your editor email for a magic sign-in link:");
+    if (email) await sendEditorMagicLink(email);
+  }
+});
     addEventListener("resize", () => { if (!reader.hidden) sizeBook(); });
   }
 
@@ -1177,13 +1335,10 @@
     ]);
     state.libraries = data.libraries;
     state.coverFiles = coverFiles;
-    await startSync();
-    if (sync.on) {
-      // check every few seconds while you're looking at the page; on coming back, check at once
-      setInterval(() => { if (document.hasFocus()) pull(); }, 4000);
-      document.addEventListener("visibilitychange", pull);
-      addEventListener("focus", pull);
-    }
+    await loadBooksFromSupabase();
+      await refreshEditorAccess();
+    sb?.auth.onAuthStateChange(() => { refreshEditorAccess(); });
+    
 
     // ?library=swapnil opens a specific library; otherwise reopen the last one viewed
     const wanted = new URLSearchParams(location.search).get("library") || localStorage.getItem(LAST_LIBRARY_KEY);
